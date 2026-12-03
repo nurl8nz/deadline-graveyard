@@ -164,6 +164,16 @@ Build the Deadline Graveyard app as a client-side React + Vite + TypeScript appl
     - Confirm all tests pass and the production build succeeds; confirm LICENSE and README.md untouched
     - _Requirements: 10.1, 10.4, 11.1, 11.2, 11.3, 11.4_
 
+- [ ] 17. Fix Safari deadline parsing in AddTaskForm
+  - [-] 17.1 Build the deadline Date from numeric parts (new Date(y, m-1, d, hh, mm)) instead of parsing a combined string, so a valid future deadline is accepted in Safari, Chrome and Firefox; run the full test suite to verify
+
+- [ ] 18. Costume Contest visual polish
+  - [ ] 18.1 Haunted house scene background (night sky gradient, glowing moon, drifting fog layers at the bottom, faint stars, haunted house silhouette) and custom inline SVG ghosts with distinct faces per state (calm smile, restless worried eyes, angry frown with brows, furious fangs and glowing red eyes); poltergeists flicker with a cracked/tattered look
+  - [ ] 18.2 Graveyard view tombstones as engraved-looking SVG, grass and fog, ascending fade animation on lay-to-rest; Creepster (headings) + Inter (body) Google Fonts, spooky micro-copy, prefers-reduced-motion everywhere, WCAG AA text contrast, mobile layout under 768px
+
+- [ ] 19. Write README.md
+  - [ ] 19.1 Project pitch, feature list with emoji, anger formula, Time Travel demo mode docs (Shift+T, summon demo ghosts), tech stack, how Kiro was used (spec-driven development, steering, agent hook, property-based tests with fast-check), setup instructions; keep existing license reference
+
 ## Notes
 
 - Tasks marked with `*` are optional (test-related) and can be skipped for a faster MVP, though the design's correctness properties are the primary quality gate
@@ -193,7 +203,11 @@ Build the Deadline Graveyard app as a client-side React + Vite + TypeScript appl
     { "id": 12, "tasks": ["12.3", "13.1", "14.1"] },
     { "id": 13, "tasks": ["13.2", "14.2", "15.1"] },
     { "id": 14, "tasks": ["15.2"] },
-    { "id": 15, "tasks": ["16.1"] }
+    { "id": 15, "tasks": ["16.1"] },
+    { "id": 16, "tasks": ["17.1"] },
+    { "id": 17, "tasks": ["18.1"] },
+    { "id": 18, "tasks": ["18.2"] },
+    { "id": 19, "tasks": ["19.1"] }
   ]
 }
 ```

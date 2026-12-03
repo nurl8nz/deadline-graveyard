@@ -319,6 +319,13 @@
         "chatSessionId": "sess_90d8bdfa-202e-4a2b-a4fd-ffdf4ec2ef08",
         "timestamp": 1796322963155
       }
+    ],
+    "17.1 Build the deadline Date from numeric parts (new Date(y, m-1, d, hh, mm)) instead of parsing a combined string, so a valid future deadline is accepted in Safari, Chrome and Firefox; run the full test suite to verify": [
+      {
+        "executionId": "fc244c1e-06b1-4f21-9037-32d67a93f42e",
+        "chatSessionId": "sess_2218c837-180d-43ec-855e-b11223b847cf",
+        "timestamp": 1796323898294
+      }
     ]
   }
 }

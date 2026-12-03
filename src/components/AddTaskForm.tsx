@@ -31,9 +31,25 @@ const ERROR_MESSAGES: Record<ValidationError['code'], { field: FieldName; messag
  * part is empty or the combination is not a valid instant.
  */
 export function parseDeadline(date: string, time: string): number {
-  if (date.length === 0 || time.length === 0) return Number.NaN;
-  const ms = new Date(`${date}T${time}`).getTime();
-  return Number.isFinite(ms) ? ms : Number.NaN;
+  // Build from numeric parts: combined-string parsing is unreliable in Safari.
+  const d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+  const t = /^(\d{2}):(\d{2})(?::\d{2}(?:\.\d+)?)?$/.exec(time);
+  if (d === null || t === null) return Number.NaN;
+  const [y, m, day] = [Number(d[1]), Number(d[2]), Number(d[3])];
+  const [hh, mm] = [Number(t[1]), Number(t[2])];
+  if (m < 1 || m > 12 || day < 1 || day > 31 || hh > 23 || mm > 59) return Number.NaN;
+  const result = new Date(y, m - 1, day, hh, mm);
+  // Reject overflow (e.g. Feb 31 rolling into March).
+  if (
+    result.getFullYear() !== y ||
+    result.getMonth() !== m - 1 ||
+    result.getDate() !== day ||
+    result.getHours() !== hh ||
+    result.getMinutes() !== mm
+  ) {
+    return Number.NaN;
+  }
+  return result.getTime();
 }
 
 /**
