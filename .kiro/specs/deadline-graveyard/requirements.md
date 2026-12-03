@@ -24,6 +24,20 @@ Deadline Graveyard is a spooky deadline tracker for students. Students add tasks
 - **Time_Travel_Mode**: An optional demo mode, hidden by default, in which the User can fast-forward the Virtual_Clock by up to 7 days.
 - **Banish**: The action of permanently deleting a Task without creating a Tombstone, preceded by a confirmation step.
 - **Empty_State**: The message and call-to-action shown in the Haunted_House_View when no active Ghosts or Poltergeists exist.
+- **ICS_File**: A text file in the iCalendar (RFC 5545) format with the .ics extension.
+- **ICS_Parser**: The client-side component that converts ICS_File text into a list of Calendar_Events.
+- **ICS_Serializer**: The client-side component that converts a list of Calendar_Events into ICS_File text.
+- **Calendar_Event**: A parsed VEVENT entry with a title, a deadline, and a course.
+- **Import_Preview**: The list of importable Calendar_Events, each with a checkbox, shown before any Task is created from an ICS_File.
+- **Ghost_Alerts**: The optional browser notifications, delivered through the Notification API, sent when a Ghost becomes furious or a Task becomes a Poltergeist.
+- **Alert_Permission**: The browser's Notification permission state (default, granted, or denied).
+- **Spooky_Sound**: A short sound synthesized at runtime with the Web Audio API, without audio files.
+- **Sound_Toggle**: The User control that enables or disables Spooky_Sound, off by default.
+- **PWA**: Progressive Web App; the App installed on a device from a Web_Manifest and operating offline through the Service_Worker.
+- **Web_Manifest**: The web app manifest file declaring the App's name, icons, and theme color.
+- **Service_Worker**: The script that caches App assets so the App loads without a network connection.
+- **Onboarding_Overlay**: The dismissible three-step first-run overlay introducing ghosts, anger, and lay to rest.
+- **Undo_Toast**: A transient message with an Undo control shown after a Lay_To_Rest or Banish action.
 
 ## Requirements
 
@@ -176,3 +190,108 @@ Deadline Graveyard is a spooky deadline tracker for students. Students add tasks
 4. WHEN the Virtual_Clock offset returns to 0, THE App SHALL resume computing Anger, Anger_State, and Poltergeist status from the real current time.
 5. WHERE Time_Travel_Mode is active, THE App SHALL compute all Anger, Anger_State, Poltergeist, and deadline comparisons against the Virtual_Clock.
 6. WHEN the User reloads the App, THE App SHALL reset the Time_Travel offset to 0 and compute time from the real current time.
+
+### Requirement 13: Calendar Import (.ics)
+
+**User Story:** As a student, I want to import deadlines from a calendar file, so that I can summon many ghosts without typing each task.
+
+#### Acceptance Criteria
+
+1. THE App SHALL provide an "Import from calendar (.ics)" option that lets the User select an ICS_File from the local device.
+2. WHEN the User selects an ICS_File, THE ICS_Parser SHALL read the file contents in the browser without any network call.
+3. WHEN the ICS_Parser reads a VEVENT entry, THE ICS_Parser SHALL map the SUMMARY property to the Calendar_Event title.
+4. WHEN the ICS_Parser reads a VEVENT entry, THE ICS_Parser SHALL map the DTSTART property, or the DUE property when DTSTART is absent, to the Calendar_Event deadline.
+5. WHEN a VEVENT entry contains a CATEGORIES property, THE ICS_Parser SHALL use the first category as the Calendar_Event course.
+6. WHEN a VEVENT entry contains no CATEGORIES property and contains a LOCATION property, THE ICS_Parser SHALL use the LOCATION value as the Calendar_Event course.
+7. WHEN a VEVENT entry contains neither a CATEGORIES property nor a LOCATION property, THE ICS_Parser SHALL set the Calendar_Event course to "Imported".
+8. WHEN a Calendar_Event deadline is earlier than the Virtual_Clock time, THE App SHALL exclude the Calendar_Event from the Import_Preview.
+9. WHEN a Calendar_Event has the same title, course, and deadline as an existing active Task or as another Calendar_Event in the same file, THE App SHALL exclude the Calendar_Event from the Import_Preview.
+10. WHEN the ICS_Parser finishes reading an ICS_File, THE App SHALL display the Import_Preview with one checkbox per Calendar_Event, each checked by default.
+11. WHEN the User confirms the Import_Preview, THE App SHALL create one Task and one Ghost for each checked Calendar_Event and persist the Tasks to the Local_Store.
+12. WHEN the User cancels the Import_Preview, THE App SHALL create no Task.
+13. IF the ICS_File contains no importable Calendar_Event, THEN THE App SHALL display a message stating that no upcoming events were found.
+14. IF the ICS_Parser receives malformed or non-ICS text, THEN THE ICS_Parser SHALL return the Calendar_Events parsed so far, or an empty list, without throwing an exception.
+15. FOR ALL input strings, THE ICS_Parser SHALL return a result without throwing an exception.
+16. THE ICS_Serializer SHALL format a list of Calendar_Events into valid ICS_File text.
+17. FOR ALL valid lists of Calendar_Events, parsing the serialized list SHALL produce a list equal to the original list (round-trip property).
+
+### Requirement 14: Ghost Alerts (Browser Notifications)
+
+**User Story:** As a student, I want optional notifications when a ghost turns furious or becomes a poltergeist, so that I notice urgent deadlines when the App is not in focus.
+
+#### Acceptance Criteria
+
+1. THE App SHALL display an "Enable ghost alerts" control while Ghost_Alerts are not enabled.
+2. THE App SHALL request Alert_Permission only after the User activates the "Enable ghost alerts" control.
+3. WHERE Alert_Permission is granted, WHEN a Task's Anger_State changes to furious, THE App SHALL send one notification naming the Task title and course.
+4. WHERE Alert_Permission is granted, WHEN a Task becomes a Poltergeist, THE App SHALL send one notification naming the Task title and course.
+5. WHERE Alert_Permission is granted, THE App SHALL send at most one notification per Task per transition to furious and at most one per Task for becoming a Poltergeist.
+6. IF Alert_Permission is denied, THEN THE App SHALL send no notification and SHALL display a message explaining that alerts are blocked in browser settings.
+7. IF the browser does not support the Notification API, THEN THE App SHALL hide the "Enable ghost alerts" control and continue operating.
+8. WHEN a Task is laid to rest or banished, THE App SHALL send no further notifications for that Task.
+9. WHERE Time_Travel_Mode is active, THE App SHALL send no notifications for transitions caused by the Virtual_Clock offset.
+10. THE App SHALL persist the User's Ghost_Alerts choice in the Local_Store.
+
+### Requirement 15: Spooky Sounds
+
+**User Story:** As a student, I want optional synthesized spooky sounds, so that urgent moments are noticeable without audio files or surprise noise.
+
+#### Acceptance Criteria
+
+1. THE App SHALL provide a Sound_Toggle that is off by default.
+2. THE App SHALL synthesize every Spooky_Sound with the Web Audio API and load no audio files.
+3. WHILE the Sound_Toggle is off, THE App SHALL play no Spooky_Sound.
+4. WHERE the Sound_Toggle is on, WHEN a Task's Anger_State changes to furious or a Task becomes a Poltergeist, THE App SHALL play one Spooky_Sound lasting no more than 2 seconds.
+5. WHERE the Sound_Toggle is on, WHEN a Task is laid to rest, THE App SHALL play one Spooky_Sound lasting no more than 2 seconds.
+6. WHERE the User's device signals prefers-reduced-motion, THE App SHALL keep the Sound_Toggle off until the User turns the Sound_Toggle on.
+7. WHEN the User turns the Sound_Toggle on, THE App SHALL create or resume the audio context within that user interaction.
+8. IF the browser does not support the Web Audio API, THEN THE App SHALL hide the Sound_Toggle and continue operating.
+9. THE App SHALL provide an accessible text label for the Sound_Toggle and persist its state in the Local_Store.
+
+### Requirement 16: Installable PWA with Offline Support
+
+**User Story:** As a student, I want to install the App on my phone and use it offline, so that I can check deadlines anywhere.
+
+#### Acceptance Criteria
+
+1. THE App SHALL serve a Web_Manifest that declares the App name, a short name, a start URL, standalone display mode, and a dark theme color matching the background token `#0b0a12`.
+2. THE Web_Manifest SHALL reference a ghost icon in SVG format and in PNG format at 192x192 and 512x512 pixels.
+3. THE App SHALL register a Service_Worker on load in a secure context.
+4. WHEN the App loads for the first time with network access, THE Service_Worker SHALL cache the App shell assets, including HTML, scripts, styles, fonts, and icons.
+5. WHILE the device has no network connection, THE App SHALL load from the Service_Worker cache and operate with all existing features that need no network.
+6. WHEN a new version of the App is deployed, THE Service_Worker SHALL replace the previous cache on activation.
+7. IF the browser does not support service workers, THEN THE App SHALL operate without offline support.
+8. THE Service_Worker SHALL make no request to any origin other than the App origin and the font host used by the App.
+
+### Requirement 17: First-Run Onboarding and Undo
+
+**User Story:** As a new student, I want a short spooky introduction, and as any student I want to undo accidental completions or deletions, so that I can learn the App quickly and recover from mistakes.
+
+#### Acceptance Criteria
+
+1. WHEN the App starts and the Local_Store contains no onboarding-completed flag, THE App SHALL display the Onboarding_Overlay.
+2. THE Onboarding_Overlay SHALL present three steps in order: ghosts, anger, and lay to rest.
+3. WHEN the User activates the Next control, THE Onboarding_Overlay SHALL show the following step.
+4. WHEN the User activates the Skip control or finishes the third step, THE App SHALL close the Onboarding_Overlay and store the onboarding-completed flag in the Local_Store.
+5. WHEN the User presses the Escape key while the Onboarding_Overlay is displayed, THE App SHALL close the Onboarding_Overlay and store the onboarding-completed flag.
+6. WHILE the Onboarding_Overlay is displayed, THE App SHALL keep keyboard focus within the Onboarding_Overlay and return focus to the previous element when the Onboarding_Overlay closes.
+7. WHERE the User's device signals prefers-reduced-motion, THE Onboarding_Overlay SHALL display its steps without motion animation.
+8. WHEN a Task is laid to rest, THE App SHALL display an Undo_Toast with an Undo control for 6 seconds.
+9. WHEN the User confirms a Banish action, THE App SHALL display an Undo_Toast with an Undo control for 6 seconds.
+10. WHEN the User activates the Undo control within 6 seconds, THE App SHALL restore the Task to its state before the action, remove any Tombstone and completion timestamp created by the action, and persist the restored state.
+11. WHEN 6 seconds elapse without activation of the Undo control, THE App SHALL dismiss the Undo_Toast and keep the action final.
+12. WHEN a second Lay_To_Rest or Banish action occurs while an Undo_Toast is displayed, THE App SHALL replace the Undo_Toast and make the earlier action final.
+13. THE Undo_Toast SHALL be announced to assistive technology through a polite live region and SHALL be operable by keyboard.
+14. FOR ALL Tasks, laying the Task to rest and then undoing SHALL produce state equal to the state before the action (round-trip property); the same SHALL hold for Banish followed by undo.
+
+### Requirement 18: Property-Based Test Coverage of Correctness Properties
+
+**User Story:** As a developer, I want every correctness property in the design covered by an automated property-based test, so that regressions in core logic are caught.
+
+#### Acceptance Criteria
+
+1. THE project SHALL include a fast-check property test under Vitest for each correctness property defined in design.md, including the optional property tests listed in tasks.md.
+2. THE project SHALL include fast-check property tests for the ICS_Parser never-throw property, the ICS_Parser and ICS_Serializer round-trip property, and the Lay_To_Rest and Banish undo round-trip property.
+3. THE project SHALL configure each property test to run at least 100 generated cases.
+4. WHEN a property test fails, THE Vitest test run SHALL report the failing counterexample generated by fast-check.
+5. WHEN the full Vitest suite runs, THE project SHALL pass every property test with no skipped property tests.

@@ -101,7 +101,7 @@ Build the Deadline Graveyard app as a client-side React + Vite + TypeScript appl
     - **Validates: Requirements 7.3, 7.4**
     - fast-check: returned course has maximal active count and belongs to some active task; null when no active tasks
 
-- [ ] 9. Checkpoint - State, clock, and stats layers verified
+- [x] 9. Checkpoint - State, clock, and stats layers verified
   - Ensure all tests pass, ask the user if questions arise.
 
 - [x] 10. Implement app shell and add-task form
@@ -174,12 +174,171 @@ Build the Deadline Graveyard app as a client-side React + Vite + TypeScript appl
 - [x] 19. Write README.md
   - [x] 19.1 Project pitch, feature list with emoji, anger formula, Time Travel demo mode docs (Shift+T, summon demo ghosts), tech stack, how Kiro was used (spec-driven development, steering, agent hook, property-based tests with fast-check), setup instructions; keep existing license reference
 
+- [ ] 20. Calendar import (.ics): parser, serializer, preview filtering, ImportDialog
+  - [ ] 20.1 Create `src/import/types.ts` and `src/import/icsParse.ts`
+    - `CalendarEvent`, `ParseResult`; hand-written RFC 5545 subset parser: unfold lines, collect `VEVENT` blocks, discard unterminated blocks, map SUMMARY / DTSTART-else-DUE / CATEGORIES-else-LOCATION-else "Imported", handle UTC, floating/TZID and `VALUE=DATE` (23:59 local) values, TEXT unescaping; skip invalid events and count them; wrap in try/catch so it never throws
+    - _Requirements: 13.1, 13.3, 13.4, 13.5, 13.6, 13.7, 13.14, 13.15_
+  - [ ] 20.2 Implement `src/import/icsSerialize.ts`
+    - Emit VCALENDAR/VEVENT with UID, DTSTAMP, DTSTART (UTC), SUMMARY, CATEGORIES; escape TEXT, fold lines at 75 octets, CRLF endings
+    - _Requirements: 13.16, 13.17_
+  - [ ] 20.3 Implement `src/import/importPreview.ts` and `src/import/index.ts`
+    - `eventKey`, `filterImportable` (drop past events, events matching active tasks, later repeats; order-preserving), `buildImportPreview` (all checked), `tasksFromPreview` (checked only, `createdAt = now`)
+    - _Requirements: 13.8, 13.9, 13.10, 13.11_
+  - [ ] 20.4 Write property test: parser never throws
+    - **Property 12: ICS parser never throws**
+    - **Validates: Requirements 13.14, 13.15, 18.2**
+    - fast-check over arbitrary strings, truncated VEVENT blocks and near-valid ICS text (`numRuns` ≥ 100)
+  - [ ] 20.5 Write property test: ICS round-trip
+    - **Property 13: ICS round-trip**
+    - **Validates: Requirements 13.16, 13.17, 18.2**
+    - `parseIcs(serializeIcs(events)).events` deep-equals `events` for generated valid events (whole-second deadlines, trimmed titles/courses without control characters)
+  - [ ] 20.6 Write property test: import filtering excludes past and duplicate events
+    - **Property 14: Import filtering excludes past and duplicate events**
+    - **Validates: Requirements 13.8, 13.9, 18.1**
+  - [ ] 20.7 Write property test: import filtering is idempotent
+    - **Property 15: Import filtering is idempotent**
+    - **Validates: Requirements 13.9, 18.1**
+  - [ ] 20.8 Add `IMPORT_TASKS` action to `src/state/appStateReducer.ts`
+    - Append tasks like `ADD_DEMO_TASKS`; persisted via the existing effect
+    - _Requirements: 13.11_
+  - [ ] 20.9 Implement `ImportDialog`, `useFocusTrap` hook, and the "Import from calendar (.ics)" button in `Header`
+    - Hidden `<input type="file" accept=".ics,text/calendar">`, `File.text()` read (no network), 2 MB limit with inline error, preview list with labelled checkboxes (all checked), "Summon N ghosts" disabled when none checked, Cancel makes no change, empty preview shows "No upcoming events were found in this file."; `role="dialog"`, `aria-modal`, Escape closes; uses Virtual Clock `now()`
+    - _Requirements: 13.1, 13.2, 13.10, 13.11, 13.12, 13.13, 9.3, 9.5, 8.5_
+  - [ ]* 20.10 Write component tests for the import flow
+    - Preview shows all boxes checked; unchecking one then confirming creates only checked tasks; Cancel creates none; all-duplicate or all-past file shows the empty message; unreadable/oversized file shows inline error
+    - _Requirements: 13.10, 13.11, 13.12, 13.13_
+
+- [ ] 21. Ghost alerts, spooky sounds, and settings persistence
+  - [ ] 21.1 Implement `src/settings/settings.ts` and `SettingsProvider.tsx`
+    - `Settings` (`alertsEnabled`, `soundEnabled`, `onboardingCompleted`), `defaultSettings`, `serializeSettings`, never-throwing `deserializeSettings`, localStorage key `deadline-graveyard.settings.v1`, writes wrapped in try/catch; wrap the app in the provider in `src/main.tsx`
+    - _Requirements: 14.10, 15.9, 17.4_
+  - [ ] 21.2 Write property test: settings round-trip and corruption safety
+    - **Property 19: Settings round-trip and corruption safety**
+    - **Validates: Requirements 14.10, 15.9, 18.1**
+  - [ ] 21.3 Implement `src/alerts/alertTracker.ts`
+    - `observeAlerts(prev, tasks, now)`: baseline on first observation, emit only on transitions into `furious` or `poltergeist`, drop tasks no longer active
+    - _Requirements: 14.3, 14.4, 14.5, 14.8_
+  - [ ] 21.4 Write property test: alert fires exactly once per transition
+    - **Property 16: Alert fires exactly once per transition**
+    - **Validates: Requirements 14.3, 14.4, 14.5, 14.8, 18.1**
+  - [ ] 21.5 Implement `src/alerts/notificationPlan.ts` and `src/alerts/notifier.ts`
+    - `shouldNotify`, `planNotifications` (tag `taskId:kind`), `requestPermission` (only from a click handler), `show`
+    - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.6, 14.7_
+  - [ ] 21.6 Write property test: notifications respect gating
+    - **Property 17: Notifications respect gating**
+    - **Validates: Requirements 14.2, 14.3, 14.4, 14.6, 14.7, 18.1**
+  - [ ] 21.7 Implement `src/sound/recipes.ts` and `src/sound/soundEngine.ts` (Web Audio)
+    - Pure `recipeFor(kind)` for `furious`, `poltergeist`, `laidToRest` (`totalMs` ≤ 2000, gain ≤ 0.3); adapter with `isSoundSupported`, `unlock`, `play`; oscillator synthesis only, no audio files; unsupported or blocked audio is a no-op
+    - Add unit tests for recipe limits
+    - _Requirements: 15.1, 15.2, 15.7, 15.8_
+  - [ ] 21.8 Wire alerts and sounds with a `useAlerts` hook
+    - Notifications driven by `RealClock.now()` so Time Travel never notifies; sounds driven by the Virtual Clock; play `laidToRest` after a successful `LAY_TO_REST`; nothing plays when the toggle is off
+    - _Requirements: 14.3, 14.4, 14.9, 15.3, 15.4, 15.5_
+  - [ ] 21.9 Implement `SettingsMenu` in `Header`
+    - "Enable ghost alerts" button (hidden without `Notification` support; shows blocked message when permission is denied; never requests on load), "Spooky sounds" `role="switch"` toggle (default off, hidden when unsupported, calls `unlock()` in the click handler, never auto-enabled under reduced motion); wraps below tabs under 768px
+    - _Requirements: 14.1, 14.2, 14.6, 14.7, 14.10, 15.1, 15.6, 15.7, 15.8, 15.9, 9.2, 9.3, 9.5_
+  - [ ]* 21.10 Write component tests for alerts and sound
+    - Mocked `Notification`: one call per transition with title and course; denied permission shows message and sends nothing; no `Notification` hides the control; mocked Web Audio: `unlock()` called in the toggle click, one `play` per transition, none when off
+    - _Requirements: 14.3, 14.4, 14.6, 14.7, 15.3, 15.4, 15.7_
+
+- [ ] 22. Installable PWA with offline support
+  - [ ] 22.1 Add `public/manifest.webmanifest` and link it from `index.html`
+    - name, short_name, start_url `/`, scope, `display: standalone`, background/theme color `#0b0a12`, icons; add `theme-color` meta and SVG favicon link
+    - _Requirements: 16.1, 16.2_
+  - [ ] 22.2 Add icons: `public/icons/ghost.svg`, `icon-192.png`, `icon-512.png`, and `scripts/generate-icons.mjs`
+    - Rasterize the SVG once with the script and commit the PNGs
+    - _Requirements: 16.2_
+  - [ ] 22.3 Configure `vite-plugin-pwa` in `vite.config.ts`
+    - Add the dev dependency; Workbox `generateSW`, `manifest: false`, `injectRegister: false`, `registerType: 'autoUpdate'`, precache `html,js,css,svg,png,webmanifest,woff2`, `navigateFallback: '/index.html'`, `cleanupOutdatedCaches`, `skipWaiting`, `clientsClaim`, StaleWhileRevalidate runtime cache for Google Fonts hosts only
+    - _Requirements: 16.4, 16.5, 16.6, 16.8_
+  - [ ] 22.4 Implement `src/pwa/register.ts` and call it from `src/main.tsx`
+    - Register after `load` only in production builds, with `serviceWorker` support and a secure context; failures caught and logged with `console.warn`
+    - _Requirements: 16.3, 16.7_
+  - [ ]* 22.5 Write tests for manifest and registration
+    - Manifest has required fields and icons; `registerServiceWorker()` is a no-op when not secure or not production and calls `navigator.serviceWorker.register` otherwise (stubbed)
+    - _Requirements: 16.1, 16.2, 16.3, 16.7_
+
+- [ ] 23. First-run onboarding and undo
+  - [ ] 23.1 Add `undoId` to `LAY_TO_REST` and `BANISH` and create `src/state/sessionReducer.ts`
+    - `UndoEntry`, `SessionState`, `UNDO` (re-insert at `min(index, length)`, remove matching tombstone, no-op on stale id), `DISMISS_UNDO`; a new lay-to-rest or banish replaces the pending entry; `undo` is never persisted
+    - _Requirements: 17.8, 17.9, 17.10, 17.11, 17.12_
+  - [ ] 23.2 Write property test: undo round-trip
+    - **Property 18: Lay-to-rest / banish undo round-trip**
+    - **Validates: Requirements 17.10, 17.14, 18.2**
+    - Include unit tests for entry replacement and stale-id no-ops
+  - [ ] 23.3 Integrate `sessionReducer` into `AppStateProvider`
+    - Generate `undoId`, start a 6000 ms real-time timer that dispatches `DISMISS_UNDO`, clear the previous timer on replacement and unmount; persist only `session.app`
+    - _Requirements: 17.9, 17.11, 17.12_
+  - [ ] 23.4 Implement `UndoToast` in `ToastHost`
+    - `role="status"`, `aria-live="polite"`, text "Ghost laid to rest." / "Ghost banished.", keyboard-reachable Undo button, keyed by entry id, no animation under reduced motion
+    - _Requirements: 17.8, 17.10, 17.13, 9.4, 9.5_
+  - [ ] 23.5 Implement `src/components/onboardingModel.ts` and `OnboardingOverlay`
+    - Pure `advance(step, action)`; three steps (ghosts, anger, lay to rest) reusing `GhostSvg`; shown while `onboardingCompleted` is false; Skip, Escape and finishing set it true; `role="dialog"`, `aria-modal`, `aria-labelledby`, focus trap and focus restore via `useFocusTrap`; instant step swap under reduced motion
+    - _Requirements: 17.1, 17.2, 17.3, 17.4, 17.5, 17.6, 17.7_
+  - [ ]* 23.6 Write component tests for undo
+    - Toast is a polite live region; Undo restores ghost and removes tombstone; mocked 6 s timer finalizes and dismisses; a second action replaces the toast
+    - _Requirements: 17.10, 17.11, 17.12, 17.13_
+  - [ ]* 23.7 Write component tests for onboarding
+    - Appears on first run; Next goes through three steps in order; Skip and Escape persist completion; focus trapped and restored; not shown when already completed
+    - _Requirements: 17.1, 17.2, 17.3, 17.4, 17.5, 17.6_
+
+- [ ] 24. Checkpoint - Requirements 13-17 features verified
+  - Ensure all tests pass, ask the user if questions arise.
+
+- [ ] 25. Implement remaining optional property-based tests from the original plan
+  - Original tasks 2.4, 2.5, 2.6, 6.2 and 6.3 are already done. The sub-tasks below implement the optional property tests that are still unchecked in tasks 2, 4, 7 and 8. When each passes, also tick its original task (2.8, 4.2, 4.3, 7.2, 8.2, 8.3).
+  - [ ] 25.1 Implement the property test from task 2.8 (task input validation)
+    - **Property 11: Task input validation**
+    - **Validates: Requirements 1.2, 1.3**
+  - [ ] 25.2 Implement the property test from task 4.2 (serialization round-trip)
+    - **Property 4: Serialization round-trip**
+    - **Validates: Requirements 8.2, 8.3, 11.3**
+  - [ ] 25.3 Implement the property test from task 4.3 (corrupt input discarded safely)
+    - **Property 5: Corrupt input discarded safely**
+    - **Validates: Requirements 8.4**
+  - [ ] 25.4 Implement the property test from task 7.2 (ghost visual monotonicity and bounds)
+    - **Property 10: Ghost visual parameters monotone and bounded**
+    - **Validates: Requirements 4.2, 4.4**
+  - [ ] 25.5 Implement the property test from task 8.2 (streak model equivalence)
+    - **Property 8: Streak model equivalence**
+    - **Validates: Requirements 7.2, 7.5**
+  - [ ] 25.6 Implement the property test from task 8.3 (most haunted course)
+    - **Property 9: Most haunted course correctness**
+    - **Validates: Requirements 7.3, 7.4**
+
+- [ ] 26. Kiro tooling: hooks, custom agent, steering
+  - [ ] 26.1 Add hook `.kiro/hooks/a11y-on-save.json`
+    - `PostFileSave` trigger with matcher for `src/components/**/*.tsx` that asks the agent to check changed components for accessible labels, keyboard operation, contrast tokens, and reduced-motion handling; check existing files in `.kiro/hooks` first to avoid duplicates
+    - _Requirements: 9.1, 9.3, 9.4, 9.5_
+  - [ ] 26.2 Add hook `.kiro/hooks/requirements-change-reminder.json`
+    - Fires when `.kiro/specs/deadline-graveyard/requirements.md` is saved and reminds the agent to update design.md and tasks.md and keep the dependency graph consistent
+    - _Requirements: 18.1_
+  - [ ] 26.3 Add custom agent `.kiro/agents/spooky-a11y-reviewer` (Kiro agent config file)
+    - Read-only review of `src/components` against WCAG 2.1 AA and the Requirement 9 criteria, with spooky-theme awareness (contrast on the dark background, reduced motion, focus visibility)
+    - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5_
+  - [ ] 26.4 Add steering file `.kiro/steering/testing.md`
+    - Vitest `--run` (never watch), fast-check with `numRuns` ≥ 100 and the `Feature: deadline-graveyard, Property N: <text>` tag, injectable clock instead of `Date.now()`, pure-function-first testing, mocks for browser APIs
+    - _Requirements: 11.1, 11.4, 18.1, 18.3, 18.4_
+
+- [ ] 27. Documentation
+  - [ ] 27.1 Update `README.md`
+    - Add sections for calendar import, ghost alerts, spooky sounds, install/offline use, onboarding and undo; keep the license reference and existing content
+    - _Requirements: 10.4_
+  - [ ] 27.2 Create `docs/KIRO_USAGE.md`
+    - Describe how Kiro was used: spec-driven workflow, steering files, hooks, the spooky-a11y-reviewer agent, and property-based testing
+    - _Requirements: 10.4_
+
+- [ ] 28. Final verification
+  - [ ] 28.1 Run `tsc --noEmit`, `vitest --run`, and `vite build`
+    - Confirm all tests pass (including every property test in Requirement 18), the production build emits the manifest and service worker, and LICENSE is unchanged
+    - _Requirements: 10.1, 18.5_
+
 ## Notes
 
 - Tasks marked with `*` are optional (test-related) and can be skipped for a faster MVP, though the design's correctness properties are the primary quality gate
 - Each task references specific requirements for traceability
 - Checkpoints (3, 9) ensure incremental validation before UI wiring begins
-- Property tests validate the 11 correctness properties from the design; unit and component tests cover rendering, animation wiring, and persistence behaviors
+- Property tests validate the 19 correctness properties from the design (11 original plus Properties 12-19 added in tasks 20-23); unit and component tests cover rendering, animation wiring, and persistence behaviors
 - All time-dependent code (form validation, anger, poltergeist detection, stats) goes through the injectable Virtual Clock; `Date.now()` is called only inside the clock
 - The Time Travel offset is deliberately never serialized so it resets to 0 on reload
 
@@ -207,7 +366,20 @@ Build the Deadline Graveyard app as a client-side React + Vite + TypeScript appl
     { "id": 16, "tasks": ["17.1"] },
     { "id": 17, "tasks": ["18.1"] },
     { "id": 18, "tasks": ["18.2"] },
-    { "id": 19, "tasks": ["19.1"] }
+    { "id": 19, "tasks": ["19.1"] },
+    { "id": 20, "tasks": ["20.1", "21.1", "21.3", "21.7", "22.1", "22.2", "23.1"] },
+    { "id": 21, "tasks": ["20.2", "20.3", "21.2", "21.4", "21.5", "22.3", "23.2"] },
+    { "id": 22, "tasks": ["20.4", "20.5", "20.6", "20.7", "20.8", "21.6", "22.4"] },
+    { "id": 23, "tasks": ["20.9", "22.5", "23.3"] },
+    { "id": 24, "tasks": ["20.10", "23.4"] },
+    { "id": 25, "tasks": ["21.8", "23.6"] },
+    { "id": 26, "tasks": ["21.9"] },
+    { "id": 27, "tasks": ["21.10", "23.5"] },
+    { "id": 28, "tasks": ["23.7"] },
+    { "id": 29, "tasks": ["24"] },
+    { "id": 30, "tasks": ["25.1", "25.2", "25.3", "25.4", "25.5", "25.6", "26.1", "26.2", "26.3", "26.4"] },
+    { "id": 31, "tasks": ["27.1", "27.2"] },
+    { "id": 32, "tasks": ["28.1"] }
   ]
 }
 ```
