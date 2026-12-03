@@ -46,8 +46,8 @@ Build the Deadline Graveyard app as a client-side React + Vite + TypeScript appl
 - [x] 3. Checkpoint - Domain layer verified
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 4. Implement persistence layer with corrupt-data recovery
-  - [ ] 4.1 Implement `serialize` / `deserialize` in `src/persistence/serialize.ts` and a localStorage adapter (key 'deadline-graveyard.v1')
+- [x] 4. Implement persistence layer with corrupt-data recovery
+  - [x] 4.1 Implement `serialize` / `deserialize` in `src/persistence/serialize.ts` and a localStorage adapter (key 'deadline-graveyard.v1')
     - deserialize never throws: validates parsed shape (arrays, field types, finite numbers, non-empty strings, version === 1); returns initial empty state on null, malformed JSON, wrong schema, or unknown version; wrap setItem in try/catch with in-memory fallback
     - _Requirements: 8.1, 8.4, 8.5_
   - [ ]* 4.2 Write property test for serialization round-trip

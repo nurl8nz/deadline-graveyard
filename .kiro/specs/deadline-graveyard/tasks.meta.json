@@ -129,6 +129,25 @@
         "chatSessionId": "sess_621ff930-c3f4-449d-9e70-9dc84d4a7328",
         "timestamp": 1796320666459
       }
+    ],
+    "4.1 Implement `serialize` / `deserialize` in `src/persistence/serialize.ts` and a localStorage adapter (key 'deadline-graveyard.v1')": [
+      {
+        "executionId": "78100a7c-3cca-4492-87fb-8c37e40d96bb",
+        "chatSessionId": "sess_2be10215-4fba-42fd-80a1-aef9cfb02dae",
+        "timestamp": 1796320791242
+      },
+      {
+        "executionId": "78100a7c-3cca-4492-87fb-8c37e40d96bb",
+        "chatSessionId": "sess_2be10215-4fba-42fd-80a1-aef9cfb02dae",
+        "timestamp": 1796320839094
+      }
+    ],
+    "4. Implement persistence layer with corrupt-data recovery": [
+      {
+        "executionId": "78100a7c-3cca-4492-87fb-8c37e40d96bb",
+        "chatSessionId": "sess_2be10215-4fba-42fd-80a1-aef9cfb02dae",
+        "timestamp": 1796320839127
+      }
     ]
   }
 }
