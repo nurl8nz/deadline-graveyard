@@ -269,6 +269,56 @@
         "chatSessionId": "sess_a4c8182e-0db1-4252-bbc3-1690d8552e80",
         "timestamp": 1796322248246
       }
+    ],
+    "10.2 Implement `AddTaskForm` with title, course, and deadline (date + time) inputs, inline validation errors, preserved values on failure, and ADD_TASK dispatch on success": [
+      {
+        "executionId": "1c3fa69c-598a-4eb9-8d34-9483100f4d52",
+        "chatSessionId": "sess_90d8bdfa-202e-4a2b-a4fd-ffdf4ec2ef08",
+        "timestamp": 1796322347722
+      },
+      {
+        "executionId": "1c3fa69c-598a-4eb9-8d34-9483100f4d52",
+        "chatSessionId": "sess_90d8bdfa-202e-4a2b-a4fd-ffdf4ec2ef08",
+        "timestamp": 1796322418165
+      }
+    ],
+    "10. Implement app shell and add-task form": [
+      {
+        "executionId": "1c3fa69c-598a-4eb9-8d34-9483100f4d52",
+        "chatSessionId": "sess_90d8bdfa-202e-4a2b-a4fd-ffdf4ec2ef08",
+        "timestamp": 1796322418203
+      }
+    ],
+    "11.1 Implement `HauntedHouseView` with `GhostList`, `Ghost`, and `EmptyState`": [
+      {
+        "executionId": "1c3fa69c-598a-4eb9-8d34-9483100f4d52",
+        "chatSessionId": "sess_90d8bdfa-202e-4a2b-a4fd-ffdf4ec2ef08",
+        "timestamp": 1796322419959
+      },
+      {
+        "executionId": "1c3fa69c-598a-4eb9-8d34-9483100f4d52",
+        "chatSessionId": "sess_90d8bdfa-202e-4a2b-a4fd-ffdf4ec2ef08",
+        "timestamp": 1796322509980
+      }
+    ],
+    "11.2 Implement `PoltergeistShake` wrapper and reduced-motion fallbacks": [
+      {
+        "executionId": "1c3fa69c-598a-4eb9-8d34-9483100f4d52",
+        "chatSessionId": "sess_90d8bdfa-202e-4a2b-a4fd-ffdf4ec2ef08",
+        "timestamp": 1796322511523
+      },
+      {
+        "executionId": "1c3fa69c-598a-4eb9-8d34-9483100f4d52",
+        "chatSessionId": "sess_90d8bdfa-202e-4a2b-a4fd-ffdf4ec2ef08",
+        "timestamp": 1796322963104
+      }
+    ],
+    "11. Implement Haunted House view with animated ghosts": [
+      {
+        "executionId": "1c3fa69c-598a-4eb9-8d34-9483100f4d52",
+        "chatSessionId": "sess_90d8bdfa-202e-4a2b-a4fd-ffdf4ec2ef08",
+        "timestamp": 1796322963155
+      }
     ]
   }
 }

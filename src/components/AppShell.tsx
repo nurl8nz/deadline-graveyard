@@ -1,5 +1,6 @@
 import { useId, useState, type ReactNode } from 'react';
 import { useGhosts } from '../state';
+import { AddTaskForm } from './AddTaskForm';
 import { Header, type HeaderTab } from './Header';
 import { HauntedHouseView } from './views/HauntedHouseView';
 import { GraveyardView } from './views/GraveyardView';
@@ -24,17 +25,18 @@ export interface AppShellProps {
  * active view panel, and the shared dark, high-contrast layout
  * (Requirements 9.1, 9.2, 9.5).
  *
- * Overlays (add-task form, banish dialog) and the Time Travel panel are
- * wired in later tasks; this shell renders the three views as stubs for
- * now (tasks 11–13 fill them in).
+ * Overlays (banish dialog) and the Time Travel panel are wired in later
+ * tasks; the add-task form lives here (open/close state + FAB), views
+ * are filled in by tasks 11–13.
  */
 export function AppShell({ initialView = 'house' }: AppShellProps) {
   const [activeView, setActiveView] = useState<ViewId>(initialView);
+  const [addFormOpen, setAddFormOpen] = useState(false);
   const ghosts = useGhosts();
   const baseId = useId();
 
   const views: Record<ViewId, ReactNode> = {
-    house: <HauntedHouseView />,
+    house: <HauntedHouseView onSummon={() => setAddFormOpen(true)} />,
     graveyard: <GraveyardView />,
     stats: <StatsView />,
   };
@@ -67,6 +69,18 @@ export function AppShell({ initialView = 'house' }: AppShellProps) {
           );
         })}
       </main>
+
+      <button
+        type="button"
+        onClick={() => setAddFormOpen(true)}
+        aria-haspopup="dialog"
+        className="fixed bottom-6 right-6 z-40 rounded-full border border-dg-border bg-dg-surface px-5 py-3 text-sm font-semibold text-dg-accent shadow-xl transition-colors hover:bg-dg-accent/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
+        data-testid="open-add-task-form"
+      >
+        👻 Summon a Ghost
+      </button>
+
+      {addFormOpen && <AddTaskForm onClose={() => setAddFormOpen(false)} />}
 
       <footer className="border-t border-dg-border px-4 py-3 text-center text-sm text-dg-muted">
         <p>Lay your deadlines to rest.</p>

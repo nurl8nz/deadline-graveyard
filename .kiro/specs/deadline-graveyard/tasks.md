@@ -104,21 +104,21 @@ Build the Deadline Graveyard app as a client-side React + Vite + TypeScript appl
 - [ ] 9. Checkpoint - State, clock, and stats layers verified
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 10. Implement app shell and add-task form
+- [x] 10. Implement app shell and add-task form
   - [x] 10.1 Implement `AppShell` with `Header` (view tabs, ghost count), view-switching state, and shared layout with high-contrast text tokens on dark background
     - _Requirements: 9.1, 9.2, 9.5_
-  - [ ] 10.2 Implement `AddTaskForm` with title, course, and deadline (date + time) inputs, inline validation errors, preserved values on failure, and ADD_TASK dispatch on success
+  - [x] 10.2 Implement `AddTaskForm` with title, course, and deadline (date + time) inputs, inline validation errors, preserved values on failure, and ADD_TASK dispatch on success
     - Validate via `validateTaskInput` using the Virtual Clock for "deadline in past" checks
     - _Requirements: 1.1, 1.2, 1.3, 12.5_
   - [ ]* 10.3 Write component tests for the add-task form
     - Valid submission adds a ghost; empty title shows error and does not dispatch; past deadline (via MockClock) shows error; state unchanged on failure
     - _Requirements: 1.1, 1.2, 1.3_
 
-- [ ] 11. Implement Haunted House view with animated ghosts
-  - [ ] 11.1 Implement `HauntedHouseView` with `GhostList`, `Ghost`, and `EmptyState`
+- [x] 11. Implement Haunted House view with animated ghosts
+  - [x] 11.1 Implement `HauntedHouseView` with `GhostList`, `Ghost`, and `EmptyState`
     - Ghost uses Framer Motion: animate scale, color, animation speed from ghostStyleFor; state-change transitions; EmptyState shows spooky message and CTA opening AddTaskForm when no active ghosts/poltergeists
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6_
-  - [ ] 11.2 Implement `PoltergeistShake` wrapper and reduced-motion fallbacks
+  - [x] 11.2 Implement `PoltergeistShake` wrapper and reduced-motion fallbacks
     - Poltergeists get distinct visual + gentle screen shake on the house container; with prefers-reduced-motion (useReducedMotion), shake is disabled and a static "OVERDUE" red badge/border conveys overdue status; shake stops when the poltergeist is laid to rest
     - _Requirements: 5.1, 5.2, 5.3, 5.4_
   - [ ]* 11.3 Write component tests for Haunted House view and poltergeists

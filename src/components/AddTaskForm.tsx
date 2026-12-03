@@ -1,0 +1,226 @@
+import { useId, useState, type FormEvent } from 'react';
+import { useAppActions, useAppClock } from '../state';
+import { validateTaskInput } from '../domain/task';
+import type { TaskInput, ValidationError } from '../domain/types';
+
+export interface AddTaskFormProps {
+  /** Close the overlay (cancel / after a successful summon). */
+  onClose(): void;
+}
+
+/** Which field an inline error belongs to. */
+type FieldName = 'title' | 'course' | 'deadline';
+
+const ERROR_MESSAGES: Record<ValidationError['code'], { field: FieldName; message: string }> = {
+  EMPTY_TITLE: {
+    field: 'title',
+    message: 'A ghost needs a name — the title cannot be empty.',
+  },
+  EMPTY_COURSE: {
+    field: 'course',
+    message: 'Every ghost haunts a course — the course cannot be empty.',
+  },
+  DEADLINE_IN_PAST: {
+    field: 'deadline',
+    message: 'This deadline already lies in the past. Choose a future date and time.',
+  },
+};
+
+/**
+ * Parse the date + time input pair into a ms epoch, or NaN when either
+ * part is empty or the combination is not a valid instant.
+ */
+export function parseDeadline(date: string, time: string): number {
+  if (date.length === 0 || time.length === 0) return Number.NaN;
+  const ms = new Date(`${date}T${time}`).getTime();
+  return Number.isFinite(ms) ? ms : Number.NaN;
+}
+
+/**
+ * Add-task overlay (Requirements 1.1–1.3).
+ *
+ * Fields: title, course, deadline (date + time). Submission runs
+ * `validateTaskInput` against the Virtual Clock's `now()` (Requirement
+ * 12.5 — deadline-in-the-past checks honor any time-travel offset).
+ *
+ * On failure the offending field gets an inline error message and the
+ * entered values are preserved (they live in local state, untouched).
+ * On success the input is dispatched through `addTask`, which commits
+ * `ADD_TASK` with `createdAt: clock.now()` (Requirement 1.4), the form
+ * resets and closes.
+ */
+export function AddTaskForm({ onClose }: AddTaskFormProps) {
+  const formId = useId();
+  const clock = useAppClock();
+  const { addTask } = useAppActions();
+
+  const [title, setTitle] = useState('');
+  const [course, setCourse] = useState('');
+  const [deadlineDate, setDeadlineDate] = useState('');
+  const [deadlineTime, setDeadlineTime] = useState('');
+  const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
+
+  const invalid = (field: FieldName): string | undefined => errors[field];
+
+  const handleError = (error: ValidationError) => {
+    const { field, message } = ERROR_MESSAGES[error.code];
+    setErrors({ [field]: message });
+  };
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const deadline = parseDeadline(deadlineDate, deadlineTime);
+    if (Number.isNaN(deadline)) {
+      // Missing/invalid date-time parts: same field, friendlier message.
+      setErrors({
+        deadline: 'Enter a valid date and time for the deadline.',
+      });
+      return;
+    }
+
+    const input: TaskInput = { title, course, deadline };
+
+    // Validate against the Virtual Clock (Requirement 12.5): during time
+    // travel, "past" is judged by the offset clock, not the real one.
+    const result = validateTaskInput(input, clock.now());
+    if (!result.ok) {
+      handleError(result.error);
+      return;
+    }
+
+    // Dispatch through the provider, which re-validates against the
+    // clock and commits ADD_TASK with createdAt: clock.now().
+    const committed = addTask(input);
+    if (!committed.ok) {
+      // Only possible if the clock advanced between the two checks;
+      // surface it inline the same way.
+      handleError(committed.error);
+      return;
+    }
+
+    setTitle('');
+    setCourse('');
+    setDeadlineDate('');
+    setDeadlineTime('');
+    setErrors({});
+    onClose();
+  };
+
+  const fieldClass = (field: FieldName): string =>
+    'w-full rounded-md border bg-dg-bg px-3 py-2 text-dg-text placeholder:text-dg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent ' +
+    (errors[field] ? 'border-dg-danger' : 'border-dg-border');
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-dg-bg/80 p-4 backdrop-blur-sm"
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') onClose();
+      }}
+    >
+      <section
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={`${formId}-title`}
+        className="w-full max-w-md rounded-xl border border-dg-border bg-dg-surface p-6 shadow-2xl"
+        data-testid="add-task-form"
+      >
+        <h2 id={`${formId}-title`} className="text-xl font-bold tracking-tight text-dg-text">
+          👻 Summon a New Ghost
+        </h2>
+        <p className="mt-1 text-sm text-dg-muted">
+          Give it a deadline and watch it haunt the house.
+        </p>
+
+        <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-4" noValidate>
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor={`${formId}-title-input`} className="text-sm font-medium text-dg-text">
+              Title
+            </label>
+            <input
+              id={`${formId}-title-input`}
+              type="text"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="e.g. Operating Systems assignment 3"
+              aria-invalid={invalid('title') !== undefined}
+              aria-describedby={invalid('title') !== undefined ? `${formId}-title-error` : undefined}
+              className={fieldClass('title')}
+              autoFocus
+            />
+            {invalid('title') !== undefined && (
+              <p id={`${formId}-title-error`} role="alert" className="text-sm text-dg-danger">
+                {invalid('title')}
+              </p>
+            )}
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor={`${formId}-course-input`} className="text-sm font-medium text-dg-text">
+              Course
+            </label>
+            <input
+              id={`${formId}-course-input`}
+              type="text"
+              value={course}
+              onChange={(e) => setCourse(e.target.value)}
+              placeholder="e.g. CS-351"
+              aria-invalid={invalid('course') !== undefined}
+              aria-describedby={invalid('course') !== undefined ? `${formId}-course-error` : undefined}
+              className={fieldClass('course')}
+            />
+            {invalid('course') !== undefined && (
+              <p id={`${formId}-course-error`} role="alert" className="text-sm text-dg-danger">
+                {invalid('course')}
+              </p>
+            )}
+          </div>
+
+          <fieldset className="flex flex-col gap-1.5">
+            <legend className="text-sm font-medium text-dg-text">Deadline</legend>
+            <div className="flex gap-2">
+              <input
+                id={`${formId}-deadline-date`}
+                type="date"
+                value={deadlineDate}
+                onChange={(e) => setDeadlineDate(e.target.value)}
+                aria-invalid={invalid('deadline') !== undefined}
+                aria-describedby={invalid('deadline') !== undefined ? `${formId}-deadline-error` : undefined}
+                className={fieldClass('deadline')}
+              />
+              <input
+                id={`${formId}-deadline-time`}
+                type="time"
+                value={deadlineTime}
+                onChange={(e) => setDeadlineTime(e.target.value)}
+                aria-label="Deadline time"
+                className={fieldClass('deadline')}
+              />
+            </div>
+            {invalid('deadline') !== undefined && (
+              <p id={`${formId}-deadline-error`} role="alert" className="text-sm text-dg-danger">
+                {invalid('deadline')}
+              </p>
+            )}
+          </fieldset>
+
+          <div className="mt-2 flex items-center justify-end gap-2">
+            <button
+              type="button"
+              onClick={onClose}
+              className="rounded-md px-4 py-2 text-sm font-medium text-dg-muted transition-colors hover:text-dg-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              className="rounded-md bg-dg-accent/20 px-4 py-2 text-sm font-semibold text-dg-accent underline decoration-dg-accent decoration-2 underline-offset-4 transition-colors hover:bg-dg-accent/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
+            >
+              Summon Ghost
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+  );
+}
