@@ -75,18 +75,18 @@ export function AppShell({ initialView = 'house' }: AppShellProps) {
         type="button"
         onClick={() => setAddFormOpen(true)}
         aria-haspopup="dialog"
-        className="fixed bottom-6 right-6 z-40 rounded-full border border-dg-border bg-dg-surface px-5 py-3 text-sm font-semibold text-dg-accent shadow-xl transition-colors hover:bg-dg-accent/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
+        className="fixed bottom-4 right-4 z-40 min-h-11 rounded-full border border-dg-border bg-dg-surface px-5 py-3 sm:bottom-6 sm:right-6 text-sm font-semibold text-dg-accent shadow-xl transition-colors hover:bg-dg-accent/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
         data-testid="open-add-task-form"
       >
-        👻 Summon a Ghost
+        Summon a ghost
       </button>
 
       <TimeTravelPanel />
 
       {addFormOpen && <AddTaskForm onClose={() => setAddFormOpen(false)} />}
 
-      <footer className="border-t border-dg-border px-4 py-3 text-center text-sm text-dg-muted">
-        <p>Lay your deadlines to rest.</p>
+      <footer className="border-t border-dg-border px-4 py-3 pb-20 text-center text-sm text-dg-muted">
+        <p>Lay your deadlines to rest. Sleep tight.</p>
       </footer>
     </div>
   );

@@ -46,7 +46,7 @@ export function TimeTravelPanel() {
     clock.offset === 0 ? 'Real time' : `+${days.toFixed(1)} days ahead`;
 
   return (
-    <div className="fixed bottom-6 left-6 z-40 flex flex-col items-start gap-2">
+    <div className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40 flex flex-col items-start gap-2">
       {open && (
         <section
           id={panelId}
@@ -55,7 +55,7 @@ export function TimeTravelPanel() {
           data-testid="time-travel-panel"
         >
           <label htmlFor={sliderId} className="block text-sm font-semibold">
-            Time offset (days)
+            Warp time forward (days)
           </label>
           <input
             id={sliderId}
@@ -76,18 +76,18 @@ export function TimeTravelPanel() {
           <p className="mt-1 text-sm text-dg-muted" data-testid="time-travel-label">
             {label}
           </p>
-          <div className="mt-3 flex gap-2">
+          <div className="mt-3 flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => clock.setOffset(0)}
-              className="rounded border border-dg-border px-3 py-1.5 text-sm text-dg-text hover:bg-dg-accent/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
+              className="rounded border border-dg-border px-3 py-2 text-sm text-dg-text hover:bg-dg-accent/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
             >
               Back to the present
             </button>
             <button
               type="button"
               onClick={summonDemoGhosts}
-              className="rounded border border-dg-border px-3 py-1.5 text-sm text-dg-accent hover:bg-dg-accent/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
+              className="rounded border border-dg-border px-3 py-2 text-sm text-dg-accent hover:bg-dg-accent/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
               data-testid="summon-demo-ghosts"
             >
               Summon demo ghosts
@@ -102,7 +102,7 @@ export function TimeTravelPanel() {
         aria-controls={open ? panelId : undefined}
         aria-label="Toggle time travel panel"
         title="Time travel (Shift+T)"
-        className="rounded-full border border-dg-border bg-dg-surface px-3 py-2 text-sm text-dg-muted hover:bg-dg-accent/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
+        className="min-h-11 min-w-11 rounded-full border border-dg-border bg-dg-surface px-3 py-2 text-sm text-dg-muted hover:bg-dg-accent/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
         data-testid="time-travel-toggle"
       >
         ⏳

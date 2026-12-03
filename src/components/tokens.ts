@@ -8,19 +8,36 @@
  */
 export const COLORS = {
   /** App background (deep midnight). */
-  bg: '#0b0e1a',
+  bg: '#0b0a12',
   /** Raised surface (cards, header bar). */
-  surface: '#151b2e',
+  surface: '#16141f',
   /** Primary body text on bg/surface. */
-  textPrimary: '#eef1fb',
+  textPrimary: '#f2eefc',
   /** Secondary/muted text on bg/surface (still >= 4.5:1). */
-  textMuted: '#b6c2e2',
+  textMuted: '#b9b3cc',
   /** Accent (active tab underline/fill). */
-  accent: '#a5b4fc',
+  accent: '#a78bfa',
   /** Accent text on dark surfaces. */
-  accentText: '#a5b4fc',
+  accentText: '#a78bfa',
   /** Danger/overdue tint (used sparingly, always with a text label). */
-  danger: '#f87171',
+  danger: '#e05252',
+  /** Lighter red for danger text. */
+  dangerText: '#f27878',
+  /** Decorative scene colors (never used for text). */
+  skyTop: '#05060f',
+  skyMid: '#12163a',
+  skyHorizon: '#2a2150',
+  moon: '#f4f1d8',
+  moonGlow: '#c7d2fe',
+  star: '#dfe6ff',
+  houseSilhouette: '#07080f',
+  houseWindow: '#fbbf24',
+  fog: '#b6c2e2',
+  /** Ghost face ink (dark, on ghost bodies only). */
+  ghostFace: '#0b0a12',
+  ghostRed: '#e05252',
+  /** Glowing furious eyes. */
+  glowRed: '#ff4d4d',
 } as const;
 
 /**
@@ -36,4 +53,6 @@ export const TEXT_CONTRAST_PAIRS: ReadonlyArray<
   [COLORS.textMuted, COLORS.surface, 'text-muted on surface'],
   [COLORS.accentText, COLORS.bg, 'accent text on app background'],
   [COLORS.accentText, COLORS.surface, 'accent text on surface'],
+  [COLORS.dangerText, COLORS.bg, 'danger text on app background'],
+  [COLORS.dangerText, COLORS.surface, 'danger text on surface'],
 ];

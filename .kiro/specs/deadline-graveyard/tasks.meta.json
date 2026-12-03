@@ -394,6 +394,37 @@
         "executionId": "fc244c1e-06b1-4f21-9037-32d67a93f42e",
         "chatSessionId": "sess_2218c837-180d-43ec-855e-b11223b847cf",
         "timestamp": 1796324067517
+      },
+      {
+        "executionId": "fc244c1e-06b1-4f21-9037-32d67a93f42e",
+        "chatSessionId": "sess_2218c837-180d-43ec-855e-b11223b847cf",
+        "timestamp": 1796324128987
+      }
+    ],
+    "14. Implement Time Travel demo mode": [
+      {
+        "executionId": "fc244c1e-06b1-4f21-9037-32d67a93f42e",
+        "chatSessionId": "sess_2218c837-180d-43ec-855e-b11223b847cf",
+        "timestamp": 1796324129053
+      }
+    ],
+    "18.1 Haunted house scene background (night sky gradient, glowing moon, drifting fog layers at the bottom, faint stars, haunted house silhouette) and custom inline SVG ghosts with distinct faces per state (calm smile, restless worried eyes, angry frown with brows, furious fangs and glowing red eyes); poltergeists flicker with a cracked/tattered look": [
+      {
+        "executionId": "fc244c1e-06b1-4f21-9037-32d67a93f42e",
+        "chatSessionId": "sess_2218c837-180d-43ec-855e-b11223b847cf",
+        "timestamp": 1796324129857
+      },
+      {
+        "executionId": "fc244c1e-06b1-4f21-9037-32d67a93f42e",
+        "chatSessionId": "sess_2218c837-180d-43ec-855e-b11223b847cf",
+        "timestamp": 1796324227207
+      }
+    ],
+    "18.2 Graveyard view tombstones as engraved-looking SVG, grass and fog, ascending fade animation on lay-to-rest; Creepster (headings) + Inter (body) Google Fonts, spooky micro-copy, prefers-reduced-motion everywhere, WCAG AA text contrast, mobile layout under 768px": [
+      {
+        "executionId": "fc244c1e-06b1-4f21-9037-32d67a93f42e",
+        "chatSessionId": "sess_2218c837-180d-43ec-855e-b11223b847cf",
+        "timestamp": 1796324227911
       }
     ]
   }

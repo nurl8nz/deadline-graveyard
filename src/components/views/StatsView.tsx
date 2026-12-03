@@ -40,7 +40,7 @@ export function LaidToRestCount({ count }: { count: number }) {
     <StatCard
       testId="laid-to-rest-count"
       label="Laid to rest"
-      note={count === 0 ? 'No spirits at peace yet.' : 'Spirits at peace.'}
+      note={count === 0 ? 'No spirits at peace yet.' : 'Spirits resting in peace.'}
     >
       <p className="text-4xl font-bold" data-testid="laid-to-rest-value">
         {count}
@@ -74,7 +74,7 @@ export function MostHauntedCourseCard({ course }: { course: string | null }) {
     <StatCard
       testId="most-haunted-card"
       label="Most haunted course"
-      note={course === null ? 'Not a single ghost lurks.' : 'It has the most ghosts lurking.'}
+      note={course === null ? 'Not a single ghost lurks.' : 'The most ghosts lurk here.'}
     >
       {course === null ? (
         <p className="text-xl font-semibold" data-testid="most-haunted-empty">
@@ -113,7 +113,7 @@ export function StatsView() {
   return (
     <div className="flex flex-col gap-6" data-testid="stats-view">
       <header className="flex flex-col gap-1">
-        <h2 className="text-2xl font-bold tracking-tight text-dg-text">
+        <h2 className="font-display text-3xl tracking-wide text-dg-text">
           Ghost Ledger
         </h2>
         <p className="text-sm text-dg-muted">Your hauntings, by the numbers.</p>

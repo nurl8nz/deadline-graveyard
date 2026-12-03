@@ -80,14 +80,14 @@ export function BanishConfirmDialog({ taskTitle, onConfirm, onCancel }: BanishCo
           Banish this ghost?
         </h2>
         <p id={descId} className="mt-2 text-sm text-dg-muted">
-          “{taskTitle}” will vanish without a trace. No tombstone.
+          “{taskTitle}” will vanish without a trace. No tombstone, no goodbye.
         </p>
         <div className="mt-4 flex justify-end gap-2">
           <button
             ref={cancelRef}
             type="button"
             onClick={onCancel}
-            className="rounded-md border border-dg-border px-3 py-1.5 text-sm font-semibold text-dg-text transition-colors hover:bg-dg-bg focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
+            className="min-h-11 rounded-md border border-dg-border px-3 py-1.5 text-sm font-semibold text-dg-text transition-colors hover:bg-dg-bg focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
             data-testid="banish-cancel"
           >
             Keep haunting
@@ -95,7 +95,7 @@ export function BanishConfirmDialog({ taskTitle, onConfirm, onCancel }: BanishCo
           <button
             type="button"
             onClick={onConfirm}
-            className="rounded-md bg-dg-danger px-3 py-1.5 text-sm font-semibold text-dg-bg transition-colors hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
+            className="min-h-11 rounded-md bg-dg-danger px-3 py-1.5 text-sm font-semibold text-dg-bg transition-colors hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
             data-testid="banish-confirm"
           >
             Banish

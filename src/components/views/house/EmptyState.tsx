@@ -11,7 +11,7 @@ export interface EmptyStateProps {
 export function EmptyState({ onSummon }: EmptyStateProps) {
   return (
     <div
-      className="flex flex-col items-center gap-4 py-16 text-center"
+      className="mx-auto flex w-full max-w-md flex-col items-center gap-4 rounded-lg border border-dg-border bg-dg-surface/95 px-4 py-12 text-center"
       data-testid="empty-state"
     >
       {/* Wispy static silhouette — decorative, no motion. */}
@@ -29,24 +29,23 @@ export function EmptyState({ onSummon }: EmptyStateProps) {
           stroke="#b6c2e2"
           strokeWidth="2"
         />
-        <ellipse cx="38" cy="48" rx="6" ry="8" fill="#0b0e1a" />
-        <ellipse cx="62" cy="48" rx="6" ry="8" fill="#0b0e1a" />
+        <ellipse cx="38" cy="48" rx="6" ry="8" fill="#0b0a12" />
+        <ellipse cx="62" cy="48" rx="6" ry="8" fill="#0b0a12" />
       </svg>
 
-      <h2 className="text-xl font-bold text-dg-text">The house is quiet… too quiet.</h2>
+      <h2 className="font-display text-3xl tracking-wide text-dg-text">Eerily quiet in here…</h2>
       <p className="max-w-sm text-sm text-dg-muted">
-        Not a single ghost is stirring. No deadlines to haunt you — yet.
-        Summon your first ghost and give it a deadline to guard.
+        No ghosts, no deadlines, no screams. Summon your first ghost and give it a date to haunt.
       </p>
 
       <button
         type="button"
         onClick={onSummon}
         aria-haspopup="dialog"
-        className="rounded-md bg-dg-accent/20 px-5 py-2.5 text-sm font-semibold text-dg-accent underline decoration-dg-accent decoration-2 underline-offset-4 transition-colors hover:bg-dg-accent/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
+        className="min-h-11 rounded-md bg-dg-accent/20 px-5 py-2.5 text-sm font-semibold text-dg-accent underline decoration-dg-accent decoration-2 underline-offset-4 transition-colors hover:bg-dg-accent/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
         data-testid="empty-state-cta"
       >
-        👻 Summon your first ghost
+        Summon your first ghost
       </button>
     </div>
   );

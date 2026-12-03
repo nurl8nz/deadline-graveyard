@@ -14,15 +14,15 @@ type FieldName = 'title' | 'course' | 'deadline';
 const ERROR_MESSAGES: Record<ValidationError['code'], { field: FieldName; message: string }> = {
   EMPTY_TITLE: {
     field: 'title',
-    message: 'A ghost needs a name — the title cannot be empty.',
+    message: 'Every ghost needs a name. Enter a title.',
   },
   EMPTY_COURSE: {
     field: 'course',
-    message: 'Every ghost haunts a course — the course cannot be empty.',
+    message: 'Every ghost haunts a course. Enter one.',
   },
   DEADLINE_IN_PAST: {
     field: 'deadline',
-    message: 'This deadline already lies in the past. Choose a future date and time.',
+    message: 'That deadline is already dead. Pick a future date and time.',
   },
 };
 
@@ -90,7 +90,7 @@ export function AddTaskForm({ onClose }: AddTaskFormProps) {
     if (Number.isNaN(deadline)) {
       // Missing/invalid date-time parts: same field, friendlier message.
       setErrors({
-        deadline: 'Enter a valid date and time for the deadline.',
+        deadline: 'Enter a valid date and time for the doom date.',
       });
       return;
     }
@@ -124,12 +124,12 @@ export function AddTaskForm({ onClose }: AddTaskFormProps) {
   };
 
   const fieldClass = (field: FieldName): string =>
-    'w-full rounded-md border bg-dg-bg px-3 py-2 text-dg-text placeholder:text-dg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent ' +
+    'min-h-11 w-full rounded-md border bg-dg-bg px-3 py-2 text-dg-text placeholder:text-dg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent ' +
     (errors[field] ? 'border-dg-danger' : 'border-dg-border');
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-dg-bg/80 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-dg-bg/80 overflow-y-auto p-4 backdrop-blur-sm"
       onKeyDown={(e) => {
         if (e.key === 'Escape') onClose();
       }}
@@ -141,31 +141,31 @@ export function AddTaskForm({ onClose }: AddTaskFormProps) {
         className="w-full max-w-md rounded-xl border border-dg-border bg-dg-surface p-6 shadow-2xl"
         data-testid="add-task-form"
       >
-        <h2 id={`${formId}-title`} className="text-xl font-bold tracking-tight text-dg-text">
-          👻 Summon a New Ghost
+        <h2 id={`${formId}-title`} className="font-display text-3xl tracking-wide text-dg-text">
+          Summon a ghost
         </h2>
         <p className="mt-1 text-sm text-dg-muted">
-          Give it a deadline and watch it haunt the house.
+          Give it a deadline and it will haunt you until it is done.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-4" noValidate>
           <div className="flex flex-col gap-1.5">
             <label htmlFor={`${formId}-title-input`} className="text-sm font-medium text-dg-text">
-              Title
+              Ghost name
             </label>
             <input
               id={`${formId}-title-input`}
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="e.g. Operating Systems assignment 3"
+              placeholder="e.g. Essay of Doom"
               aria-invalid={invalid('title') !== undefined}
               aria-describedby={invalid('title') !== undefined ? `${formId}-title-error` : undefined}
               className={fieldClass('title')}
               autoFocus
             />
             {invalid('title') !== undefined && (
-              <p id={`${formId}-title-error`} role="alert" className="text-sm text-dg-danger">
+              <p id={`${formId}-title-error`} role="alert" className="text-sm text-dg-danger-text">
                 {invalid('title')}
               </p>
             )}
@@ -173,28 +173,28 @@ export function AddTaskForm({ onClose }: AddTaskFormProps) {
 
           <div className="flex flex-col gap-1.5">
             <label htmlFor={`${formId}-course-input`} className="text-sm font-medium text-dg-text">
-              Course
+              Haunted course
             </label>
             <input
               id={`${formId}-course-input`}
               type="text"
               value={course}
               onChange={(e) => setCourse(e.target.value)}
-              placeholder="e.g. CS-351"
+              placeholder="e.g. CS-351 (Haunted Algorithms)"
               aria-invalid={invalid('course') !== undefined}
               aria-describedby={invalid('course') !== undefined ? `${formId}-course-error` : undefined}
               className={fieldClass('course')}
             />
             {invalid('course') !== undefined && (
-              <p id={`${formId}-course-error`} role="alert" className="text-sm text-dg-danger">
+              <p id={`${formId}-course-error`} role="alert" className="text-sm text-dg-danger-text">
                 {invalid('course')}
               </p>
             )}
           </div>
 
           <fieldset className="flex flex-col gap-1.5">
-            <legend className="text-sm font-medium text-dg-text">Deadline</legend>
-            <div className="flex gap-2">
+            <legend className="text-sm font-medium text-dg-text">Doom date</legend>
+            <div className="flex flex-col gap-2 sm:flex-row">
               <input
                 id={`${formId}-deadline-date`}
                 type="date"
@@ -209,12 +209,12 @@ export function AddTaskForm({ onClose }: AddTaskFormProps) {
                 type="time"
                 value={deadlineTime}
                 onChange={(e) => setDeadlineTime(e.target.value)}
-                aria-label="Deadline time"
+                aria-label="Doom time"
                 className={fieldClass('deadline')}
               />
             </div>
             {invalid('deadline') !== undefined && (
-              <p id={`${formId}-deadline-error`} role="alert" className="text-sm text-dg-danger">
+              <p id={`${formId}-deadline-error`} role="alert" className="text-sm text-dg-danger-text">
                 {invalid('deadline')}
               </p>
             )}
@@ -224,15 +224,15 @@ export function AddTaskForm({ onClose }: AddTaskFormProps) {
             <button
               type="button"
               onClick={onClose}
-              className="rounded-md px-4 py-2 text-sm font-medium text-dg-muted transition-colors hover:text-dg-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
+              className="min-h-11 rounded-md px-4 py-2 text-sm font-medium text-dg-muted transition-colors hover:text-dg-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
             >
-              Cancel
+              Never mind
             </button>
             <button
               type="submit"
-              className="rounded-md bg-dg-accent/20 px-4 py-2 text-sm font-semibold text-dg-accent underline decoration-dg-accent decoration-2 underline-offset-4 transition-colors hover:bg-dg-accent/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
+              className="min-h-11 rounded-md bg-dg-accent/20 px-4 py-2 text-sm font-semibold text-dg-accent underline decoration-dg-accent decoration-2 underline-offset-4 transition-colors hover:bg-dg-accent/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
             >
-              Summon Ghost
+              Summon ghost
             </button>
           </div>
         </form>

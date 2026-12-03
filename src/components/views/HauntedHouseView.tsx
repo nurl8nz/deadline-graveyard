@@ -1,5 +1,6 @@
 import { useGhosts } from '../../state';
 import { EmptyState, GhostList } from './house';
+import { HauntedScene } from './house/HauntedScene';
 
 export interface HauntedHouseViewProps {
   /**
@@ -21,15 +22,19 @@ export function HauntedHouseView({ onSummon }: HauntedHouseViewProps) {
   const ghosts = useGhosts();
 
   return (
-    <div className="flex flex-col gap-6" data-testid="haunted-house-view">
-      <header className="flex flex-col gap-1">
-        <h2 className="text-2xl font-bold tracking-tight text-dg-text">
+    <div
+      className="relative isolate flex flex-col gap-6 overflow-hidden rounded-2xl p-3 sm:p-6"
+      data-testid="haunted-house-view"
+    >
+      <HauntedScene />
+      <header className="flex flex-col gap-1 rounded-lg border border-dg-border bg-dg-surface/95 p-3 sm:p-4">
+        <h2 className="font-display text-3xl tracking-wide text-dg-text">
           The Haunted House
         </h2>
         <p className="text-sm text-dg-muted">
           {ghosts.length > 0
-            ? 'Every ghost below is a deadline. Calm ones drift; furious ones glow. Overdue ones turn poltergeist.'
-            : 'No ghosts haunt this house yet.'}
+            ? 'Every ghost is a deadline. The angrier it glows, the closer it is. Overdue ones turn poltergeist.'
+            : 'No ghosts haunt this house. Yet.'}
         </p>
       </header>
 

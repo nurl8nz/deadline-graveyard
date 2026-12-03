@@ -1,4 +1,5 @@
 import { useId, useMemo, useState } from 'react';
+import { GhostSvg } from './GhostSvg';
 import { BanishConfirmDialog } from './BanishConfirmDialog';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ghostStyleFor } from '../../../visual/ghostStyle';
@@ -28,7 +29,7 @@ export interface GhostProps {
 const STATE_BADGE: Record<AngerState, string> = {
   calm: 'bg-dg-surface text-dg-muted border-dg-border',
   restless: 'bg-dg-surface text-dg-text border-dg-border',
-  angry: 'bg-dg-danger/15 text-dg-danger border-dg-danger/50',
+  angry: 'bg-dg-danger/15 text-dg-danger-text border-dg-danger/50',
   furious: 'bg-dg-danger text-dg-bg border-dg-danger',
 };
 
@@ -86,8 +87,6 @@ export function Ghost({ ghost }: GhostProps) {
   const glowStrength = 6 + anger * 26;
   const glow = `drop-shadow(0 0 ${glowStrength}px ${style.color}) drop-shadow(0 0 ${glowStrength * 2.2}px ${style.color}66)`;
 
-  const eyeGlow = 0.25 + anger * 0.6;
-  const angryBrows = anger > 0.75 || isPoltergeist;
 
   return (
     <motion.article
@@ -103,7 +102,13 @@ export function Ghost({ ghost }: GhostProps) {
       exit={
         reducedMotion
           ? { opacity: 0, transition: { duration: 0 } }
-          : { opacity: 0, scale: 0.5, y: -30, transition: { duration: 0.5 } }
+          : {
+              // Ascend: float upward while fading out.
+              opacity: 0,
+              y: -120,
+              scale: style.scale * 0.9,
+              transition: { duration: 0.9, ease: 'easeOut' },
+            }
       }
       transition={{ type: 'spring', stiffness: 90, damping: 16 }}
       whileHover={reducedMotion ? undefined : { scale: style.scale * 1.06, y: -6 }}
@@ -151,106 +156,27 @@ export function Ghost({ ghost }: GhostProps) {
                 }
           }
         >
-          <svg
-            viewBox="0 0 100 124"
-            width="132"
-            height="164"
-            role="img"
-            aria-label={`${ghost.task.title}: ${ghost.state}${isPoltergeist ? ' poltergeist' : ''}, ${formatRemaining(ghost.remainingMs)}`}
-          >
-            <defs>
-              {/* Wispy semi-transparent body: radial gradient of the
-                  interpolated color (text never uses this color —
-                  Requirement 9.1). */}
-              <radialGradient id={`body-${gradientId}`} cx="50%" cy="30%" r="80%">
-                <stop offset="0%" stopColor={style.color} stopOpacity="0.95" />
-                <stop offset="55%" stopColor={style.color} stopOpacity="0.55" />
-                <stop offset="100%" stopColor={style.color} stopOpacity="0.12" />
-              </radialGradient>
-            </defs>
-
-            {/* Ghost body with wavy hem. Fill interpolates with anger
-                (Requirement 4.3) — color eases over ~1s. */}
-            <motion.path
-              d="M20 60 C20 28 33 10 50 10 C67 10 80 28 80 60 L80 102 C75 96 70 96 65 102 C60 108 55 108 50 102 C45 96 40 96 35 102 C30 108 25 108 20 102 Z"
-              fill={`url(#body-${gradientId})`}
-              stroke={style.color}
-              strokeWidth="2"
-              strokeLinejoin="round"
-              initial={false}
-              animate={{ stroke: style.color }}
-              transition={{ duration: 1 }}
-              style={{ transition: 'fill 1s ease' }}
-            />
-
-            {/* Eyes: dark sockets with a glow that intensifies with
-                anger (0.25 → 0.85 opacity). Poltergeists get a
-                flaring, unstable eye glow (motion-gated). */}
-            <ellipse cx="38" cy="48" rx="6.5" ry="9" fill="#0b0e1a" />
-            <ellipse cx="62" cy="48" rx="6.5" ry="9" fill="#0b0e1a" />
-            <motion.g
-              initial={false}
-              animate={
-                isPoltergeist && !reducedMotion
-                  ? { opacity: [eyeGlow, 1, eyeGlow * 0.7, 1, eyeGlow] }
-                  : { opacity: eyeGlow }
-              }
-              transition={
-                isPoltergeist && !reducedMotion
-                  ? { duration: 0.9, repeat: Infinity, ease: 'easeInOut' }
-                  : { duration: 0.8, ease: 'easeOut' }
-              }
-            >
-              <ellipse
-                cx="38"
-                cy="48"
-                rx="3.4"
-                ry="5"
-                fill={style.color}
-                style={{ transition: 'opacity 0.8s ease' }}
-              />
-              <ellipse
-                cx="62"
-                cy="48"
-                rx="3.4"
-                ry="5"
-                fill={style.color}
-                style={{ transition: 'opacity 0.8s ease' }}
-              />
-            </motion.g>
-
-            {/* Angry brows appear as fury approaches (or poltergeist). */}
-            {angryBrows && (
-              <g stroke="#0b0e1a" strokeWidth="3" strokeLinecap="round">
-                <line x1="30" y1="36" x2="44" y2="42" />
-                <line x1="70" y1="36" x2="56" y2="42" />
-              </g>
-            )}
-
-            {/* Mouth: widens with anger. */}
-            <ellipse
-              cx="50"
-              cy="66"
-              rx={5 + anger * 5}
-              ry={4 + anger * 6}
-              fill="#0b0e1a"
-              opacity="0.85"
-              style={{ transition: 'all 0.8s ease' }}
-            />
-          </svg>
+          <GhostSvg
+            uid={gradientId}
+            color={style.color}
+            state={ghost.state}
+            poltergeist={isPoltergeist}
+            reducedMotion={reducedMotion}
+            ariaLabel={`${ghost.task.title}: ${ghost.state}${isPoltergeist ? ' poltergeist' : ''}, ${formatRemaining(ghost.remainingMs)}`}
+          />
         </motion.div>
       </motion.div>
 
       {/* All text below uses the fixed high-contrast dg-* tokens
           (Requirement 9.1) — never the interpolated ghost color. */}
-      <div className="flex flex-col items-center gap-1 text-center">
+      <div className="flex flex-col items-center gap-1 rounded-lg border border-dg-border bg-dg-surface/95 px-3 py-2 text-center">
         <h3 className="max-w-[12rem] truncate text-sm font-semibold text-dg-text">
           {ghost.task.title}
         </h3>
         <p className="text-xs text-dg-muted">{ghost.task.course}</p>
         <p
           className={`text-xs font-medium ${
-            isPoltergeist || ghost.remainingMs < 0 ? 'text-dg-danger' : 'text-dg-muted'
+            isPoltergeist || ghost.remainingMs < 0 ? 'text-dg-danger-text' : 'text-dg-muted'
           }`}
         >
           {formatRemaining(ghost.remainingMs)}
@@ -274,7 +200,7 @@ export function Ghost({ ghost }: GhostProps) {
           type="button"
           onClick={() => layToRest(ghost.task.id)}
           aria-label={`Lay to rest: ${ghost.task.title}`}
-          className="rounded-md bg-dg-accent/20 px-3 py-1.5 text-xs font-semibold text-dg-accent transition-colors hover:bg-dg-accent/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
+          className="min-h-11 rounded-md bg-dg-accent/20 px-3 py-1.5 text-xs font-semibold text-dg-accent transition-colors hover:bg-dg-accent/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
           data-testid="lay-to-rest"
         >
           Lay to rest
@@ -284,7 +210,7 @@ export function Ghost({ ghost }: GhostProps) {
           onClick={() => setConfirmingBanish(true)}
           aria-label={`Banish: ${ghost.task.title}`}
           aria-haspopup="dialog"
-          className="rounded-md border border-dg-border px-3 py-1.5 text-xs font-semibold text-dg-text transition-colors hover:bg-dg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
+          className="min-h-11 rounded-md border border-dg-border px-3 py-1.5 text-xs font-semibold text-dg-text transition-colors hover:bg-dg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
           data-testid="banish"
         >
           Banish
