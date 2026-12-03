@@ -77,11 +77,13 @@ export function AddTaskForm({ onClose }: AddTaskFormProps) {
   const dialogRef = useRef<HTMLElement>(null);
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
 
-  // Return focus to the control that opened the dialog when it closes.
+  // Capture the opener during the first render, before `autoFocus` moves
+  // focus into the dialog, and return focus to it when the dialog closes.
+  const openerRef = useRef<HTMLElement | null>(document.activeElement as HTMLElement | null);
   useEffect(() => {
-    const previous = document.activeElement as HTMLElement | null;
+    const opener = openerRef.current;
     return () => {
-      previous?.focus?.();
+      opener?.focus?.();
     };
   }, []);
 

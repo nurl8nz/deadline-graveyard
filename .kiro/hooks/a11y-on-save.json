@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Accessibility check on component save",
+      "trigger": "PostFileSave",
+      "description": "Asks the agent to review a saved component in src/components for accessible labels, keyboard operation, contrast tokens, and reduced-motion handling",
+      "matcher": "src/components/.*\\.tsx$",
+      "action": {
+        "type": "agent",
+        "prompt": "A React component under src/components was just saved. Review the changed component for accessibility (Requirements 9.1, 9.3, 9.4, 9.5):\n1. Accessible labels: every icon-only or visually unlabeled control (buttons, inputs, switches, dialogs) has visible text, aria-label, or aria-labelledby.\n2. Keyboard operation: every interactive element is reachable and operable by keyboard (native elements or proper role, tabIndex, Enter/Space/Escape handling), focus is visible, and dialogs trap and restore focus.\n3. Contrast tokens: text and background colors come from the tokens in src/components/tokens.ts that meet WCAG AA (4.5:1 for normal text). Text must not use the interpolated ghost color or hard-coded low-contrast colors.\n4. Reduced motion: decorative animations and transitions are disabled or replaced by instant changes when prefers-reduced-motion is set.\nReport any problems briefly and fix them, limiting edits to the saved file. If the component passes all four checks, say so in one line."
+      }
+    }
+  ]
+}

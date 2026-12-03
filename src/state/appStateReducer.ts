@@ -14,8 +14,9 @@ import type { AppState, Task } from '../domain/types';
 export type AppAction =
   | { type: 'ADD_TASK'; task: Task }
   | { type: 'ADD_DEMO_TASKS'; tasks: Task[] }
-  | { type: 'LAY_TO_REST'; id: string; completedAt: number }
-  | { type: 'BANISH'; id: string }
+  | { type: 'IMPORT_TASKS'; tasks: Task[] }
+  | { type: 'LAY_TO_REST'; id: string; completedAt: number; undoId?: string }
+  | { type: 'BANISH'; id: string; undoId?: string }
   | { type: 'HYDRATE'; state: AppState };
 
 export function appStateReducer(state: AppState, action: AppAction): AppState {
@@ -28,6 +29,10 @@ export function appStateReducer(state: AppState, action: AppAction): AppState {
 
     case 'ADD_DEMO_TASKS':
       // Inserts pre-built tasks as-is (may include an overdue deadline).
+      return { ...state, tasks: [...state.tasks, ...action.tasks] };
+
+    case 'IMPORT_TASKS':
+      // Appends calendar-imported tasks (Requirement 13.11).
       return { ...state, tasks: [...state.tasks, ...action.tasks] };
 
     case 'LAY_TO_REST': {
@@ -61,5 +66,5 @@ export const isAppAction = (a: unknown): a is AppAction =>
   typeof a === 'object' &&
   a !== null &&
   'type' in a &&
-  ['ADD_TASK', 'ADD_DEMO_TASKS', 'LAY_TO_REST', 'BANISH', 'HYDRATE'].includes((a as AppAction).type);
+  ['ADD_TASK', 'ADD_DEMO_TASKS', 'IMPORT_TASKS', 'LAY_TO_REST', 'BANISH', 'HYDRATE'].includes((a as AppAction).type);
 

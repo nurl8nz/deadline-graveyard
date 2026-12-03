@@ -1,7 +1,11 @@
 import { useId, useState, type ReactNode } from 'react';
 import { useGhosts } from '../state';
+import { useAlerts } from '../alerts/useAlerts';
 import { AddTaskForm } from './AddTaskForm';
+import { ImportDialog } from './ImportDialog';
 import { TimeTravelPanel } from './TimeTravelPanel';
+import { ToastHost } from './ToastHost';
+import { OnboardingOverlay } from './OnboardingOverlay';
 import { Header, type HeaderTab } from './Header';
 import { HauntedHouseView } from './views/HauntedHouseView';
 import { GraveyardView } from './views/GraveyardView';
@@ -33,7 +37,9 @@ export interface AppShellProps {
 export function AppShell({ initialView = 'house' }: AppShellProps) {
   const [activeView, setActiveView] = useState<ViewId>(initialView);
   const [addFormOpen, setAddFormOpen] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
   const ghosts = useGhosts();
+  useAlerts();
   const baseId = useId();
 
   const views: Record<ViewId, ReactNode> = {
@@ -56,6 +62,7 @@ export function AppShell({ initialView = 'house' }: AppShellProps) {
         onViewChange={setActiveView}
         ghostCount={ghosts.length}
         idPrefix={baseId}
+        onImportClick={() => setImportOpen(true)}
       />
 
       <main id={`${baseId}-main`} tabIndex={-1} className="flex w-full max-w-full flex-1 flex-col">
@@ -88,8 +95,11 @@ export function AppShell({ initialView = 'house' }: AppShellProps) {
       </button>
 
       <TimeTravelPanel />
+      <ToastHost />
+      <OnboardingOverlay />
 
       {addFormOpen && <AddTaskForm onClose={() => setAddFormOpen(false)} />}
+      {importOpen && <ImportDialog onClose={() => setImportOpen(false)} />}
 
       <footer className="border-t border-dg-border px-4 py-3 pb-20 text-center text-sm text-dg-muted">
         <p>Lay your deadlines to rest. Sleep tight.</p>

@@ -21,7 +21,8 @@ import type {
   ValidationResult,
 } from '../domain/types';
 import { loadState, saveState } from '../persistence';
-import { appStateReducer, type AppAction } from './appStateReducer';
+import type { AppAction } from './appStateReducer';
+import { sessionReducer, type UndoEntry } from './sessionReducer';
 import { buildGhostViews, buildStats, type GhostView, type StatsView } from './selectors';
 
 /**
@@ -52,6 +53,21 @@ export interface AppStateContextValue {
   ghosts: GhostView[];
   /** Memoized stats snapshot. */
   stats: StatsView;
+  /** Pending undo entry (in memory only), or null. */
+  pendingUndo: UndoEntry | null;
+  /** Restore the pending removal; no-op when none is pending. */
+  undo(): void;
+  /** Make the pending removal final; no-op when none is pending. */
+  dismissUndo(): void;
+}
+
+/** Real-time window (ms) in which a removal can be undone. */
+export const UNDO_WINDOW_MS = 6000;
+
+let undoCounter = 0;
+function nextUndoId(): string {
+  undoCounter += 1;
+  return `undo-${Date.now().toString(36)}-${undoCounter}`;
 }
 
 const AppStateContext = createContext<AppStateContextValue | null>(null);
@@ -72,11 +88,39 @@ export function AppStateProvider({ children, clock }: AppStateProviderProps) {
     clock ? { clock } : { clock: contextClock },
   );
 
-  const [state, dispatch] = useReducer(appStateReducer, {
-    version: 1,
-    tasks: [],
-    tombstones: [],
+  const [session, sessionDispatch] = useReducer(sessionReducer, {
+    app: { version: 1, tasks: [], tombstones: [] },
+    undo: null,
   });
+  const state = session.app;
+  const pendingUndo = session.undo;
+  const dispatch: Dispatch<AppAction> = sessionDispatch;
+
+  const sessionRef = useRef(session);
+  sessionRef.current = session;
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const clearTimer = () => {
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+  };
+  useEffect(() => clearTimer, []);
+
+  // Dispatch a removal with a fresh undoId and (re)start the 6 s timer.
+  const removeWithUndo = (action: AppAction & { type: 'LAY_TO_REST' | 'BANISH' }) => {
+    if (!sessionRef.current.app.tasks.some((t) => t.id === action.id)) {
+      sessionDispatch(action);
+      return;
+    }
+    const undoId = nextUndoId();
+    clearTimer();
+    sessionDispatch({ ...action, undoId });
+    timerRef.current = setTimeout(() => {
+      timerRef.current = null;
+      sessionDispatch({ type: 'DISMISS_UNDO', entryId: undoId });
+    }, UNDO_WINDOW_MS);
+  };
 
   // false until the HYDRATE commit lands; the save effect must not
   // persist the pre-hydration initial state.
@@ -88,7 +132,7 @@ export function AppStateProvider({ children, clock }: AppStateProviderProps) {
   // Hydrate from localStorage once on mount (Requirements 8.1, 8.4:
   // loadState never throws and falls back to the empty initial state).
   useEffect(() => {
-    dispatch({ type: 'HYDRATE', state: loadState() });
+    sessionDispatch({ type: 'HYDRATE', state: loadState() });
     skipSaveRef.current = true;
     setHydrated(true);
   }, []);
@@ -132,15 +176,29 @@ export function AppStateProvider({ children, clock }: AppStateProviderProps) {
       layToRest(id) {
         // completedAt is the clock's now(), carried in the payload so
         // the reducer stays pure (Requirement 6.3).
-        dispatch({ type: 'LAY_TO_REST', id, completedAt: now });
+        removeWithUndo({ type: 'LAY_TO_REST', id, completedAt: now });
       },
       banish(id) {
-        dispatch({ type: 'BANISH', id });
+        removeWithUndo({ type: 'BANISH', id });
       },
       ghosts,
       stats,
+      pendingUndo,
+      undo() {
+        const entry = sessionRef.current.undo;
+        if (!entry) return;
+        clearTimer();
+        sessionDispatch({ type: 'UNDO', entryId: entry.id });
+      },
+      dismissUndo() {
+        const entry = sessionRef.current.undo;
+        if (!entry) return;
+        clearTimer();
+        sessionDispatch({ type: 'DISMISS_UNDO', entryId: entry.id });
+      },
     }),
-    [state, virtualClock, now, ghosts, stats],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [state, pendingUndo, virtualClock, now, ghosts, stats],
   );
 
   return (
@@ -184,6 +242,15 @@ export function useGhosts(): GhostView[] {
 /** Memoized stats (laid-to-rest count; streak wiring lands with task 8.1). */
 export function useStats(): StatsView {
   return useAppStateContext().stats;
+}
+
+/** Pending undo entry plus undo / dismissUndo for a toast. */
+export function useUndo() {
+  const { pendingUndo, undo, dismissUndo } = useAppStateContext();
+  return useMemo(
+    () => ({ pendingUndo, undo, dismissUndo }),
+    [pendingUndo, undo, dismissUndo],
+  );
 }
 
 /** Action dispatchers and raw dispatch for lower-level use. */

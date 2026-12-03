@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Requirements change reminder",
+      "trigger": "PostFileSave",
+      "description": "Reminds the agent to update design.md and tasks.md and keep the dependency graph consistent when requirements.md is saved",
+      "matcher": "\\.kiro/specs/deadline-graveyard/requirements\\.md$",
+      "action": {
+        "type": "agent",
+        "prompt": "requirements.md for the deadline-graveyard spec was just saved. Review the change and update .kiro/specs/deadline-graveyard/design.md and .kiro/specs/deadline-graveyard/tasks.md so they stay consistent with it: adjust affected design sections, correctness properties, and tasks, and update the Requirements references on tasks. Keep the task dependency graph (the waves/ids JSON in tasks.md) consistent: every task appears exactly once and each task is scheduled after the tasks it depends on."
+      }
+    }
+  ]
+}

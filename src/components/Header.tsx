@@ -1,5 +1,6 @@
 import { useCallback, useRef, type KeyboardEvent } from 'react';
 import type { ViewId } from './AppShell';
+import { SettingsMenu } from './SettingsMenu';
 
 export interface HeaderTab {
   id: ViewId;
@@ -14,13 +15,15 @@ export interface HeaderProps {
   ghostCount: number;
   /** Shared id prefix so tab ids match the shell's panel ids. */
   idPrefix: string;
+  /** Opens the calendar import dialog; the button is hidden when omitted. */
+  onImportClick?(): void;
 }
 
 /**
  * App header: view tabs (tablist/tab semantics with arrow-key navigation,
  * Requirement 9.5) and the live ghost count.
  */
-export function Header({ tabs, activeView, onViewChange, ghostCount, idPrefix }: HeaderProps) {
+export function Header({ tabs, activeView, onViewChange, ghostCount, idPrefix, onImportClick }: HeaderProps) {
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const focusTab = useCallback(
@@ -87,6 +90,20 @@ export function Header({ tabs, activeView, onViewChange, ghostCount, idPrefix }:
               })}
             </div>
           </nav>
+
+          {onImportClick && (
+            <button
+              type="button"
+              onClick={onImportClick}
+              aria-haspopup="dialog"
+              data-testid="open-import-dialog"
+              className="inline-flex min-h-11 items-center rounded-md border border-dg-border px-3 py-1.5 text-sm font-medium text-dg-text transition-colors hover:bg-dg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
+            >
+              Import from calendar (.ics)
+            </button>
+          )}
+
+          <SettingsMenu />
 
           <span
             role="status"
