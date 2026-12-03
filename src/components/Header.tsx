@@ -89,8 +89,9 @@ export function Header({ tabs, activeView, onViewChange, ghostCount, idPrefix }:
           </nav>
 
           <span
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-dg-border bg-dg-bg px-3 py-1 text-sm text-dg-text"
+            role="status"
             aria-label={`${ghostCount} active ${ghostCount === 1 ? 'ghost' : 'ghosts'}`}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-dg-border bg-dg-bg px-3 py-1 text-sm text-dg-text"
           >
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor">
               <path d="M12 2C7.6 2 5 5.4 5 9.5V22l2.3-2 2.4 2 2.3-2 2.3 2 2.4-2 2.3 2V9.5C19 5.4 16.4 2 12 2Zm-2.5 9a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Z" />

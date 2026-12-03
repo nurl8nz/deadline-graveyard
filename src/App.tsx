@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion';
 import { AppStateProvider } from './state';
 import { AppShell } from './components';
 
@@ -7,8 +8,12 @@ import { AppShell } from './components';
  */
 export default function App() {
   return (
-    <AppStateProvider>
-      <AppShell />
-    </AppStateProvider>
+    // reducedMotion="user": transform/layout animations that are not
+    // individually gated are disabled when the OS asks for reduced motion.
+    <MotionConfig reducedMotion="user">
+      <AppStateProvider>
+        <AppShell />
+      </AppStateProvider>
+    </MotionConfig>
   );
 }

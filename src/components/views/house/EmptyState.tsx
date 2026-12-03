@@ -42,7 +42,7 @@ export function EmptyState({ onSummon }: EmptyStateProps) {
         type="button"
         onClick={onSummon}
         aria-haspopup="dialog"
-        className="min-h-11 rounded-md bg-dg-accent/20 px-5 py-2.5 text-sm font-semibold text-dg-accent underline decoration-dg-accent decoration-2 underline-offset-4 transition-colors hover:bg-dg-accent/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
+        className="min-h-11 rounded-md bg-dg-accent/20 px-5 py-2.5 text-sm font-semibold text-dg-accent underline decoration-dg-accent decoration-2 underline-offset-4 transition-colors hover:bg-dg-accent/[0.22] focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
         data-testid="empty-state-cta"
       >
         Summon your first ghost

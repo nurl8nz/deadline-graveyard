@@ -153,7 +153,7 @@ Build the Deadline Graveyard app as a client-side React + Vite + TypeScript appl
     - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.6_
 
 - [ ] 15. Implement accessibility and responsive polish
-  - [ ] 15.1 Audit and fix accessibility: WCAG AA contrast token pairs (unit check on the token palette), accessible labels for all icon-only controls, keyboard operability for every control, no horizontal scrolling below 768px, reduced motion across decorative animations
+  - [-] 15.1 Audit and fix accessibility: WCAG AA contrast token pairs (unit check on the token palette), accessible labels for all icon-only controls, keyboard operability for every control, no horizontal scrolling below 768px, reduced motion across decorative animations
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5_
   - [ ]* 15.2 Write accessibility unit/component tests
     - Contrast ratio check on token palette (≥ 4.5:1 normal text); icon-only buttons expose accessible labels; tab/keyboard interaction reaches and operates all controls
@@ -167,9 +167,9 @@ Build the Deadline Graveyard app as a client-side React + Vite + TypeScript appl
 - [x] 17. Fix Safari deadline parsing in AddTaskForm
   - [x] 17.1 Build the deadline Date from numeric parts (new Date(y, m-1, d, hh, mm)) instead of parsing a combined string, so a valid future deadline is accepted in Safari, Chrome and Firefox; run the full test suite to verify
 
-- [ ] 18. Costume Contest visual polish
+- [x] 18. Costume Contest visual polish
   - [x] 18.1 Haunted house scene background (night sky gradient, glowing moon, drifting fog layers at the bottom, faint stars, haunted house silhouette) and custom inline SVG ghosts with distinct faces per state (calm smile, restless worried eyes, angry frown with brows, furious fangs and glowing red eyes); poltergeists flicker with a cracked/tattered look
-  - [-] 18.2 Graveyard view tombstones as engraved-looking SVG, grass and fog, ascending fade animation on lay-to-rest; Creepster (headings) + Inter (body) Google Fonts, spooky micro-copy, prefers-reduced-motion everywhere, WCAG AA text contrast, mobile layout under 768px
+  - [x] 18.2 Graveyard view tombstones as engraved-looking SVG, grass and fog, ascending fade animation on lay-to-rest; Creepster (headings) + Inter (body) Google Fonts, spooky micro-copy, prefers-reduced-motion everywhere, WCAG AA text contrast, mobile layout under 768px
 
 - [ ] 19. Write README.md
   - [ ] 19.1 Project pitch, feature list with emoji, anger formula, Time Travel demo mode docs (Shift+T, summon demo ghosts), tech stack, how Kiro was used (spec-driven development, steering, agent hook, property-based tests with fast-check), setup instructions; keep existing license reference

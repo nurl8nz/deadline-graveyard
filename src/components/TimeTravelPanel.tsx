@@ -105,7 +105,7 @@ export function TimeTravelPanel() {
         className="min-h-11 min-w-11 rounded-full border border-dg-border bg-dg-surface px-3 py-2 text-sm text-dg-muted hover:bg-dg-accent/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
         data-testid="time-travel-toggle"
       >
-        ⏳
+        <span aria-hidden="true">⏳</span>
       </button>
     </div>
   );

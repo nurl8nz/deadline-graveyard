@@ -200,7 +200,7 @@ export function Ghost({ ghost }: GhostProps) {
           type="button"
           onClick={() => layToRest(ghost.task.id)}
           aria-label={`Lay to rest: ${ghost.task.title}`}
-          className="min-h-11 rounded-md bg-dg-accent/20 px-3 py-1.5 text-xs font-semibold text-dg-accent transition-colors hover:bg-dg-accent/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
+          className="min-h-11 rounded-md bg-dg-accent/20 px-3 py-1.5 text-xs font-semibold text-dg-accent transition-colors hover:bg-dg-accent/[0.22] focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
           data-testid="lay-to-rest"
         >
           Lay to rest

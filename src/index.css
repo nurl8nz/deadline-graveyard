@@ -60,6 +60,14 @@ body {
     animation: none !important;
     transition: none !important;
   }
+  /* Catch-all for any other decorative CSS animation or smooth scroll. */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @keyframes dg-twinkle {
@@ -68,6 +76,15 @@ body {
 }
 .dg-star {
   animation: dg-twinkle 4s ease-in-out infinite;
+}
+
+/* Visible keyboard focus everywhere (design-system focus ring = accent). */
+:focus-visible {
+  outline: 2px solid var(--color-dg-accent);
+  outline-offset: 2px;
+}
+main:focus {
+  outline: none;
 }
 
 /* No horizontal scrolling on narrow viewports (Requirement 9.2). */

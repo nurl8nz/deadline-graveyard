@@ -23,6 +23,12 @@ export const COLORS = {
   danger: '#e05252',
   /** Lighter red for danger text. */
   dangerText: '#f27878',
+  /** Engraved tombstone body gradient (top/bottom). Text sits on these. */
+  stoneTop: '#34304c',
+  stoneBottom: '#1d1a2b',
+  /** Primary-action fill: accent at 20% (hover 22%) over surface/bg. */
+  accentFillOnSurface: '#332c4b',
+  accentHoverOnSurface: '#362e4f',
   /** Decorative scene colors (never used for text). */
   skyTop: '#05060f',
   skyMid: '#12163a',
@@ -55,4 +61,19 @@ export const TEXT_CONTRAST_PAIRS: ReadonlyArray<
   [COLORS.accentText, COLORS.surface, 'accent text on surface'],
   [COLORS.dangerText, COLORS.bg, 'danger text on app background'],
   [COLORS.dangerText, COLORS.surface, 'danger text on surface'],
+  // Creepster headings (view titles, logo) render in the primary text token.
+  [COLORS.textPrimary, COLORS.surface, 'Creepster heading on card/header surface'],
+  [COLORS.textPrimary, COLORS.bg, 'Creepster heading on page background'],
+  // Ghost/scene cards are opaque-ish surface panels over the night scene.
+  [COLORS.textMuted, COLORS.surface, 'card caption on scene card surface'],
+  // Tombstone engraving.
+  [COLORS.textPrimary, COLORS.stoneTop, 'tombstone title on stone (top)'],
+  [COLORS.textMuted, COLORS.stoneTop, 'tombstone detail on stone (top)'],
+  [COLORS.textPrimary, COLORS.stoneBottom, 'tombstone title on stone (bottom)'],
+  [COLORS.textMuted, COLORS.stoneBottom, 'tombstone detail on stone (bottom)'],
+  // Accent buttons (accent text over translucent accent fill).
+  [COLORS.accentText, COLORS.accentFillOnSurface, 'accent button text on accent fill'],
+  [COLORS.accentText, COLORS.accentHoverOnSurface, 'accent button text on hover fill'],
+  // Furious badge / danger button: page-bg text on danger fill.
+  [COLORS.bg, COLORS.danger, 'dark text on danger fill'],
 ];

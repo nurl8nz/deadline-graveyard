@@ -44,6 +44,12 @@ export function AppShell({ initialView = 'house' }: AppShellProps) {
 
   return (
     <div className="flex min-h-screen w-full max-w-full flex-col bg-dg-bg text-dg-text">
+      <a
+        href={`#${baseId}-main`}
+        className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-dg-surface focus:px-3 focus:py-2 focus:text-dg-text"
+      >
+        Skip to content
+      </a>
       <Header
         tabs={VIEW_TABS}
         activeView={activeView}
@@ -52,7 +58,7 @@ export function AppShell({ initialView = 'house' }: AppShellProps) {
         idPrefix={baseId}
       />
 
-      <main className="flex w-full max-w-full flex-1 flex-col">
+      <main id={`${baseId}-main`} tabIndex={-1} className="flex w-full max-w-full flex-1 flex-col">
         {VIEW_TABS.map((tab) => {
           const active = tab.id === activeView;
           return (

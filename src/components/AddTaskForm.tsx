@@ -1,4 +1,4 @@
-import { useId, useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { useAppActions, useAppClock } from '../state';
 import { validateTaskInput } from '../domain/task';
 import type { TaskInput, ValidationError } from '../domain/types';
@@ -74,7 +74,39 @@ export function AddTaskForm({ onClose }: AddTaskFormProps) {
   const [course, setCourse] = useState('');
   const [deadlineDate, setDeadlineDate] = useState('');
   const [deadlineTime, setDeadlineTime] = useState('');
+  const dialogRef = useRef<HTMLElement>(null);
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
+
+  // Return focus to the control that opened the dialog when it closes.
+  useEffect(() => {
+    const previous = document.activeElement as HTMLElement | null;
+    return () => {
+      previous?.focus?.();
+    };
+  }, []);
+
+  // Escape closes; Tab/Shift+Tab wrap inside the modal dialog.
+  const handleKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') {
+      onClose();
+      return;
+    }
+    if (e.key !== 'Tab') return;
+    const nodes = dialogRef.current?.querySelectorAll<HTMLElement>(
+      'button, input, select, textarea, [href], [tabindex]:not([tabindex="-1"])',
+    );
+    if (!nodes || nodes.length === 0) return;
+    const first = nodes[0];
+    const last = nodes[nodes.length - 1];
+    const active = document.activeElement;
+    if (e.shiftKey && active === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && active === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
 
   const invalid = (field: FieldName): string | undefined => errors[field];
 
@@ -130,11 +162,10 @@ export function AddTaskForm({ onClose }: AddTaskFormProps) {
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-dg-bg/80 overflow-y-auto p-4 backdrop-blur-sm"
-      onKeyDown={(e) => {
-        if (e.key === 'Escape') onClose();
-      }}
+      onKeyDown={handleKeyDown}
     >
       <section
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={`${formId}-title`}
@@ -210,6 +241,8 @@ export function AddTaskForm({ onClose }: AddTaskFormProps) {
                 value={deadlineTime}
                 onChange={(e) => setDeadlineTime(e.target.value)}
                 aria-label="Doom time"
+                aria-invalid={invalid('deadline') !== undefined}
+                aria-describedby={invalid('deadline') !== undefined ? `${formId}-deadline-error` : undefined}
                 className={fieldClass('deadline')}
               />
             </div>
@@ -230,7 +263,7 @@ export function AddTaskForm({ onClose }: AddTaskFormProps) {
             </button>
             <button
               type="submit"
-              className="min-h-11 rounded-md bg-dg-accent/20 px-4 py-2 text-sm font-semibold text-dg-accent underline decoration-dg-accent decoration-2 underline-offset-4 transition-colors hover:bg-dg-accent/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
+              className="min-h-11 rounded-md bg-dg-accent/20 px-4 py-2 text-sm font-semibold text-dg-accent underline decoration-dg-accent decoration-2 underline-offset-4 transition-colors hover:bg-dg-accent/[0.22] focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
             >
               Summon ghost
             </button>
