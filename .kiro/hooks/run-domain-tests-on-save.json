@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run domain tests on save",
+      "trigger": "PostFileSave",
+      "description": "Runs npx vitest --run when a file in src/domain/ is saved, and surfaces failing tests",
+      "matcher": "src/domain/.*\\.(ts|tsx)$",
+      "action": {
+        "type": "command",
+        "command": "out=$(npx vitest --run 2>&1); status=$?; if [ $status -ne 0 ]; then echo \"❌ Domain tests failed after save to src/domain/:\"; echo \"$out\" | grep -E \"FAIL|✕|✗|failed\" | head -40; exit 1; else echo \"✅ All tests passed (src/domain/ save)\"; exit 0; fi",
+        "timeout": 120
+      }
+    }
+  ]
+}
