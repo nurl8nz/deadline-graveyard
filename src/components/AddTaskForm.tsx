@@ -1,4 +1,7 @@
-import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { createPortal } from 'react-dom';
+import { useFocusTrap } from './useFocusTrap';
+import { useInertBackground } from './useInertBackground';
 import { useAppActions, useAppClock } from '../state';
 import { validateTaskInput } from '../domain/task';
 import type { TaskInput, ValidationError } from '../domain/types';
@@ -77,37 +80,14 @@ export function AddTaskForm({ onClose }: AddTaskFormProps) {
   const dialogRef = useRef<HTMLElement>(null);
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
 
-  // Capture the opener during the first render, before `autoFocus` moves
-  // focus into the dialog, and return focus to it when the dialog closes.
-  const openerRef = useRef<HTMLElement | null>(document.activeElement as HTMLElement | null);
-  useEffect(() => {
-    const opener = openerRef.current;
-    return () => {
-      opener?.focus?.();
-    };
-  }, []);
+  // Order matters: inert must be released before the trap restores focus
+  // to the opener. The trap focuses the first field (Ghost name) on open.
+  useInertBackground(dialogRef);
+  useFocusTrap(dialogRef, true);
 
-  // Escape closes; Tab/Shift+Tab wrap inside the modal dialog.
+  // Escape closes (Tab wrapping is handled by useFocusTrap).
   const handleKeyDown = (e: KeyboardEvent) => {
-    if (e.key === 'Escape') {
-      onClose();
-      return;
-    }
-    if (e.key !== 'Tab') return;
-    const nodes = dialogRef.current?.querySelectorAll<HTMLElement>(
-      'button, input, select, textarea, [href], [tabindex]:not([tabindex="-1"])',
-    );
-    if (!nodes || nodes.length === 0) return;
-    const first = nodes[0];
-    const last = nodes[nodes.length - 1];
-    const active = document.activeElement;
-    if (e.shiftKey && active === first) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && active === last) {
-      e.preventDefault();
-      first.focus();
-    }
+    if (e.key === 'Escape') onClose();
   };
 
   const invalid = (field: FieldName): string | undefined => errors[field];
@@ -161,7 +141,7 @@ export function AddTaskForm({ onClose }: AddTaskFormProps) {
     'min-h-11 w-full rounded-md border bg-dg-bg px-3 py-2 text-dg-text placeholder:text-dg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent ' +
     (errors[field] ? 'border-dg-danger' : 'border-dg-border-strong');
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-50 flex items-start justify-center bg-dg-bg/80 overflow-y-auto p-4 backdrop-blur-sm sm:items-center"
       onKeyDown={handleKeyDown}
@@ -196,7 +176,6 @@ export function AddTaskForm({ onClose }: AddTaskFormProps) {
               aria-invalid={invalid('title') !== undefined}
               aria-describedby={invalid('title') !== undefined ? `${formId}-title-error` : undefined}
               className={fieldClass('title')}
-              autoFocus
             />
             {invalid('title') !== undefined && (
               <p id={`${formId}-title-error`} role="alert" className="text-sm text-dg-danger-text">
@@ -275,6 +254,7 @@ export function AddTaskForm({ onClose }: AddTaskFormProps) {
           </div>
         </form>
       </section>
-    </div>
+    </div>,
+    document.body,
   );
 }

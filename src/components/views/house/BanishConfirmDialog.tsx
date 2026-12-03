@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, useReducedMotion } from 'framer-motion';
+import { useInertBackground } from '../../useInertBackground';
 
 export interface BanishConfirmDialogProps {
   taskTitle: string;
@@ -25,6 +26,9 @@ export function BanishConfirmDialog({ taskTitle, onConfirm, onCancel }: BanishCo
   const cancelRef = useRef<HTMLButtonElement>(null);
   const onCancelRef = useRef(onCancel);
   onCancelRef.current = onCancel;
+
+  // Declared before the focus effect below so inert is released first on close.
+  useInertBackground(dialogRef);
 
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;

@@ -81,6 +81,10 @@ function focusTarget(target: HTMLElement | null): void {
   (target ?? document.querySelector<HTMLElement>('main'))?.focus();
 }
 
+/** Unscaled size of the ghost drawing (matches GhostSvg width/height). */
+const GHOST_BASE_WIDTH = 132;
+const GHOST_BASE_HEIGHT = 164;
+
 export function Ghost({ ghost }: GhostProps) {
   const gradientId = useId();
   const reducedMotion = useReducedMotion();
@@ -111,12 +115,8 @@ export function Ghost({ ghost }: GhostProps) {
   return (
     <motion.article
       layout
-      initial={{ opacity: 0, scale: 0.7 }}
-      animate={{
-        opacity: 1,
-        // Requirement 4.2: scale grows with anger (1.0–1.6).
-        scale: style.scale,
-      }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
       // Lay-to-rest fade-out (Requirement 6.2); under reduced motion the
       // ghost leaves directly with no transition (Requirement 6.5).
       exit={
@@ -126,13 +126,13 @@ export function Ghost({ ghost }: GhostProps) {
               // Ascend: float upward while fading out.
               opacity: 0,
               y: -120,
-              scale: style.scale * 0.9,
               transition: { duration: 0.9, ease: 'easeOut' },
             }
       }
       transition={{ type: 'spring', stiffness: 90, damping: 16 }}
-      whileHover={reducedMotion ? undefined : { scale: style.scale * 1.06, y: -6 }}
-      className="group relative flex w-44 flex-col items-center gap-2 sm:w-52"
+      // Fixed width = widest scaled ghost (132px * 1.6), so the grid cell
+      // (GHOST_CELL_MIN in GhostList) can always hold it.
+      className="group relative flex w-[13.25rem] max-w-full flex-col items-center gap-2"
       data-testid="ghost"
       data-ghost-id={ghost.task.id}
       data-anger-state={ghost.state}
@@ -142,6 +142,25 @@ export function Ghost({ ghost }: GhostProps) {
           (task 11.2): the wrapper layers the tense jitter, red aura,
           and the reduced-motion OVERDUE border/badge around this
           whole ghost, so this markup stays motion-free. */}
+      {/* Layout box sized to the SCALED ghost (Requirement 4.2: scale grows
+          with anger, 1.0–1.6). Scaling with a transform alone would not
+          reserve space, so neighbours and controls could be covered. The
+          inner motion.div scales the drawing around the box center. */}
+      <div
+        className="relative flex shrink-0 items-center justify-center"
+        style={{
+          width: GHOST_BASE_WIDTH * style.scale,
+          height: GHOST_BASE_HEIGHT * style.scale,
+          transition: 'width 0.6s ease, height 0.6s ease',
+        }}
+        data-testid="ghost-box"
+      >
+      <motion.div
+        initial={{ scale: style.scale * 0.7 }}
+        animate={{ scale: style.scale }}
+        transition={{ type: 'spring', stiffness: 90, damping: 16 }}
+        whileHover={reducedMotion ? undefined : { scale: style.scale * 1.06, y: -6 }}
+      >
       <motion.div
         animate={
           reducedMotion
@@ -182,10 +201,11 @@ export function Ghost({ ghost }: GhostProps) {
             state={ghost.state}
             poltergeist={isPoltergeist}
             reducedMotion={reducedMotion}
-            ariaLabel={`${ghost.task.title}: ${ghost.state}${isPoltergeist ? ' poltergeist' : ''}, ${formatRemaining(ghost.remainingMs)}`}
           />
         </motion.div>
       </motion.div>
+      </motion.div>
+      </div>
 
       {/* All text below uses the fixed high-contrast dg-* tokens
           (Requirement 9.1) — never the interpolated ghost color. */}

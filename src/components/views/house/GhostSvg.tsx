@@ -10,7 +10,12 @@ export interface GhostSvgProps {
   state: AngerState;
   poltergeist: boolean;
   reducedMotion: boolean | null;
-  ariaLabel: string;
+  /**
+   * Accessible name. Omit when the surrounding text already says everything
+   * (the ghost card shows title, time and state), so the ghost is decorative
+   * and screen readers do not hear the same facts twice.
+   */
+  ariaLabel?: string;
 }
 
 /** Smooth wavy hem (normal ghosts). */
@@ -39,12 +44,22 @@ export function GhostSvg({
   const flicker = poltergeist && !reducedMotion;
 
   return (
-    <svg viewBox="0 0 100 124" width="132" height="164" role="img" aria-label={ariaLabel}>
+    <svg
+      viewBox="0 0 100 124"
+      width="132"
+      height="164"
+      {...(ariaLabel
+        ? { role: 'img', 'aria-label': ariaLabel }
+        : { 'aria-hidden': true, focusable: false })}
+    >
       <defs>
+        {/* The face sits inside the first ~55% of the gradient. Keep the body
+            nearly opaque there so the dark face ink stays >= 4.5:1 even on the
+            red (furious) body; only the hem and edges fade out. */}
         <radialGradient id={`body-${uid}`} cx="50%" cy="30%" r="80%">
-          <stop offset="0%" stopColor={color} stopOpacity="0.95" />
-          <stop offset="55%" stopColor={color} stopOpacity="0.6" />
-          <stop offset="100%" stopColor={color} stopOpacity="0.2" />
+          <stop offset="0%" stopColor={color} stopOpacity="1" />
+          <stop offset="55%" stopColor={color} stopOpacity="0.92" />
+          <stop offset="100%" stopColor={color} stopOpacity="0.25" />
         </radialGradient>
         <filter id={`glow-${uid}`} x="-80%" y="-80%" width="260%" height="260%">
           <feGaussianBlur stdDeviation="2.2" result="blur" />

@@ -6,6 +6,7 @@ import { GhostSvg } from './views/house/GhostSvg';
 import { COLORS } from './tokens';
 import { advance, type OnboardingStep } from './onboardingModel';
 import { useFocusTrap } from './useFocusTrap';
+import { useInertBackground } from './useInertBackground';
 
 interface StepContent {
   title: string;
@@ -58,6 +59,8 @@ function OnboardingDialog({ onFinish }: { onFinish(): void }) {
   const onFinishRef = useRef(onFinish);
   onFinishRef.current = onFinish;
 
+  // Inert first: released before the trap restores focus to the opener.
+  useInertBackground(dialogRef);
   useFocusTrap(dialogRef, true);
 
   useEffect(() => {

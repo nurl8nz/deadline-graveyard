@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { useAppActions, useAppClock, useTasks } from '../state';
 import { buildImportPreview, parseIcs, tasksFromPreview, type PreviewItem } from '../import';
 import { useFocusTrap } from './useFocusTrap';
+import { useInertBackground } from './useInertBackground';
 
 export const MAX_ICS_BYTES = 2 * 1024 * 1024;
 
@@ -29,6 +30,8 @@ export function ImportDialog({ onClose }: ImportDialogProps) {
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
+  // Inert first: released before the trap restores focus to the opener.
+  useInertBackground(dialogRef);
   useFocusTrap(dialogRef, true);
 
   useEffect(() => {

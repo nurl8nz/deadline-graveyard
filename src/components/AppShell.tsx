@@ -5,6 +5,7 @@ import { AddTaskForm } from './AddTaskForm';
 import { ImportDialog } from './ImportDialog';
 import { TimeTravelPanel } from './TimeTravelPanel';
 import { ToastHost } from './ToastHost';
+import { GhostAnnouncer } from './GhostAnnouncer';
 import { OnboardingOverlay } from './OnboardingOverlay';
 import { Header, type HeaderTab } from './Header';
 import { HauntedHouseView } from './views/HauntedHouseView';
@@ -97,6 +98,7 @@ export function AppShell({ initialView = 'house' }: AppShellProps) {
       </button>
 
       <TimeTravelPanel />
+      <GhostAnnouncer />
       <OnboardingOverlay />
 
       {addFormOpen && <AddTaskForm onClose={() => setAddFormOpen(false)} />}

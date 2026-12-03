@@ -12,7 +12,9 @@ function isTypingTarget(target: EventTarget | null): boolean {
     tag === 'INPUT' ||
     tag === 'TEXTAREA' ||
     tag === 'SELECT' ||
-    target.isContentEditable
+    target.isContentEditable ||
+    // jsdom lacks isContentEditable; also covers descendants of an editable host.
+    target.closest('[contenteditable]:not([contenteditable="false"]), [role="textbox"]') !== null
   );
 }
 

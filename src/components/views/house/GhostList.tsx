@@ -31,7 +31,10 @@ export function GhostList() {
   return (
     <PoltergeistHouseShake active={hasPoltergeist}>
       <div
-        className="grid grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] justify-items-center gap-x-4 gap-y-8"
+        // 15rem = ghost article (13.25rem, fits the 1.6x ghost) + the
+        // 0.75rem padding of PoltergeistShake on each side, so no cell is
+        // ever narrower than its content and ghosts cannot overlap.
+        className="grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] justify-items-center gap-x-4 gap-y-8"
         data-testid="ghost-list"
       >
         <AnimatePresence>

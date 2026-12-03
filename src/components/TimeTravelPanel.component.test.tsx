@@ -75,6 +75,35 @@ describe('Time Travel panel', () => {
     expect(screen.getByTestId('time-travel-panel')).toBeInTheDocument();
   });
 
+  it.each([
+    ['textarea', () => document.createElement('textarea')],
+    ['select', () => document.createElement('select')],
+    [
+      'contenteditable host',
+      () => {
+        const el = document.createElement('div');
+        el.setAttribute('contenteditable', 'true');
+        return el;
+      },
+    ],
+    [
+      'element inside a contenteditable host',
+      () => {
+        const host = document.createElement('div');
+        host.setAttribute('contenteditable', 'true');
+        host.appendChild(document.createElement('span'));
+        return host.firstElementChild as HTMLElement;
+      },
+    ],
+  ])('ignores Shift+T typed in a %s (12.1)', (_name, make) => {
+    renderApp();
+    const el = make();
+    document.body.appendChild(el.closest('[contenteditable]') ?? el);
+    fireEvent.keyDown(el, { key: 'T', shiftKey: true });
+    expect(screen.queryByTestId('time-travel-panel')).toBeNull();
+    (el.closest('[contenteditable]') ?? el).remove();
+  });
+
   it('moving the slider drives a task calm → restless → angry → furious → poltergeist (12.2, 12.3)', () => {
     renderApp();
     addTask();
