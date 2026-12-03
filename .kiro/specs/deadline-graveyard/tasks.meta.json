@@ -7,6 +7,10 @@
     "2.6 Write property test for classification totality and boundaries": {
       "status": "passed",
       "lastRunTimestamp": 1796320616056
+    },
+    "6.3 Write property test for banish transition": {
+      "status": "passed",
+      "lastRunTimestamp": 1796321648576
     }
   },
   "executionHistory": {
@@ -171,6 +175,49 @@
         "executionId": "70e0f3ff-1c14-46c4-8299-61e8d2d006ac",
         "chatSessionId": "sess_e434ae64-2ebd-4b67-b9f8-75b28e79fc83",
         "timestamp": 1796320963811
+      }
+    ],
+    "6.1 Implement `AppStateProvider` with useReducer: ADD_TASK, LAY_TO_REST, BANISH, HYDRATE actions, persistence effect, and memoized selectors (anger, state, poltergeist, stats) computed against the clock's now()": [
+      {
+        "executionId": "d6286e1c-757d-4023-b1f4-2af396a869fb",
+        "chatSessionId": "sess_4800aaa9-bf1f-43a7-8e08-0b39b71da9d0",
+        "timestamp": 1796321027717
+      },
+      {
+        "executionId": "d6286e1c-757d-4023-b1f4-2af396a869fb",
+        "chatSessionId": "sess_4800aaa9-bf1f-43a7-8e08-0b39b71da9d0",
+        "timestamp": 1796321581868
+      }
+    ],
+    "6. Implement state management (AppStateProvider)": [
+      {
+        "executionId": "d6286e1c-757d-4023-b1f4-2af396a869fb",
+        "chatSessionId": "sess_4800aaa9-bf1f-43a7-8e08-0b39b71da9d0",
+        "timestamp": 1796321581913
+      }
+    ],
+    "6.2 Write property tests for lay-to-rest transition": [
+      {
+        "executionId": "d6286e1c-757d-4023-b1f4-2af396a869fb",
+        "chatSessionId": "sess_4800aaa9-bf1f-43a7-8e08-0b39b71da9d0",
+        "timestamp": 1796321587185
+      },
+      {
+        "executionId": "d6286e1c-757d-4023-b1f4-2af396a869fb",
+        "chatSessionId": "sess_4800aaa9-bf1f-43a7-8e08-0b39b71da9d0",
+        "timestamp": 1796321701353
+      }
+    ],
+    "6.3 Write property test for banish transition": [
+      {
+        "executionId": "d6286e1c-757d-4023-b1f4-2af396a869fb",
+        "chatSessionId": "sess_4800aaa9-bf1f-43a7-8e08-0b39b71da9d0",
+        "timestamp": 1796321587224
+      },
+      {
+        "executionId": "d6286e1c-757d-4023-b1f4-2af396a869fb",
+        "chatSessionId": "sess_4800aaa9-bf1f-43a7-8e08-0b39b71da9d0",
+        "timestamp": 1796321703562
       }
     ]
   }

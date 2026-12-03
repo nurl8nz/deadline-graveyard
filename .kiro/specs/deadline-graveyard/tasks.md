@@ -67,15 +67,15 @@ Build the Deadline Graveyard app as a client-side React + Vite + TypeScript appl
     - Test offset clamping, immediate recompute on setOffset, tick interval, reload resets offset to 0, anger derived from Virtual Clock when offset > 0
     - _Requirements: 2.7, 2.8, 12.4, 12.6_
 
-- [ ] 6. Implement state management (AppStateProvider)
-  - [ ] 6.1 Implement `AppStateProvider` with useReducer: ADD_TASK, LAY_TO_REST, BANISH, HYDRATE actions, persistence effect, and memoized selectors (anger, state, poltergeist, stats) computed against the clock's now()
+- [x] 6. Implement state management (AppStateProvider)
+  - [x] 6.1 Implement `AppStateProvider` with useReducer: ADD_TASK, LAY_TO_REST, BANISH, HYDRATE actions, persistence effect, and memoized selectors (anger, state, poltergeist, stats) computed against the clock's now()
     - ADD_TASK records createdAt from clock.now(); LAY_TO_REST removes task, appends tombstone { id, title, course, completedAt }; BANISH removes task with no tombstone; derived data never stored; every persisted-data mutation serializes to localStorage
     - _Requirements: 1.4, 1.5, 6.1, 6.3, 6.4, 6.7, 8.1, 8.2_
-  - [ ]* 6.2 Write property tests for lay-to-rest transition
+  - [x]* 6.2 Write property tests for lay-to-rest transition
     - **Property 6: Lay-to-rest transition**
     - **Validates: Requirements 6.1, 6.3, 6.4**
     - fast-check: for any state with an active task, reducer removes it, appends matching tombstone, leaves other tasks/tombstones unchanged
-  - [ ]* 6.3 Write property test for banish transition
+  - [x]* 6.3 Write property test for banish transition
     - **Property 7: Banish transition**
     - **Validates: Requirements 6.7, 6.8**
     - fast-check: BANISH removes the task, tombstones unchanged, no new tombstone; cancel (no action) leaves state unchanged
