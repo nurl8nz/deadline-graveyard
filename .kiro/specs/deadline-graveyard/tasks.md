@@ -105,7 +105,7 @@ Build the Deadline Graveyard app as a client-side React + Vite + TypeScript appl
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 10. Implement app shell and add-task form
-  - [ ] 10.1 Implement `AppShell` with `Header` (view tabs, ghost count), view-switching state, and shared layout with high-contrast text tokens on dark background
+  - [x] 10.1 Implement `AppShell` with `Header` (view tabs, ghost count), view-switching state, and shared layout with high-contrast text tokens on dark background
     - _Requirements: 9.1, 9.2, 9.5_
   - [ ] 10.2 Implement `AddTaskForm` with title, course, and deadline (date + time) inputs, inline validation errors, preserved values on failure, and ADD_TASK dispatch on success
     - Validate via `validateTaskInput` using the Virtual Clock for "deadline in past" checks

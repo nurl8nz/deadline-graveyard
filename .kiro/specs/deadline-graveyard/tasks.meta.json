@@ -257,6 +257,18 @@
         "chatSessionId": "sess_f958a9d6-c5f8-44b2-bee8-77df706a92c8",
         "timestamp": 1796321904423
       }
+    ],
+    "10.1 Implement `AppShell` with `Header` (view tabs, ghost count), view-switching state, and shared layout with high-contrast text tokens on dark background": [
+      {
+        "executionId": "fa4977e0-c287-4e51-81db-d48d7e20edf9",
+        "chatSessionId": "sess_a4c8182e-0db1-4252-bbc3-1690d8552e80",
+        "timestamp": 1796322077850
+      },
+      {
+        "executionId": "fa4977e0-c287-4e51-81db-d48d7e20edf9",
+        "chatSessionId": "sess_a4c8182e-0db1-4252-bbc3-1690d8552e80",
+        "timestamp": 1796322248246
+      }
     ]
   }
 }

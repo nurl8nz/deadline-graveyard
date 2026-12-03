@@ -1,1 +1,23 @@
 @import "tailwindcss";
+
+/*
+ * Deadline Graveyard design tokens (Tailwind v4 @theme).
+ * High-contrast text on dark background, WCAG 2.1 AA (>= 4.5:1).
+ * Values mirror src/components/tokens.ts; see TEXT_CONTRAST_PAIRS there.
+ */
+@theme {
+  --color-dg-bg: #0b0e1a;
+  --color-dg-surface: #151b2e;
+  --color-dg-border: #2a3352;
+  --color-dg-text: #eef1fb;
+  --color-dg-muted: #b6c2e2;
+  --color-dg-accent: #a5b4fc;
+  --color-dg-danger: #f87171;
+}
+
+/* No horizontal scrolling on narrow viewports (Requirement 9.2). */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
