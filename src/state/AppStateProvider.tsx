@@ -59,6 +59,12 @@ export interface AppStateContextValue {
   undo(): void;
   /** Make the pending removal final; no-op when none is pending. */
   dismissUndo(): void;
+  /**
+   * Pause (true) or restart (false) the undo countdown. Used while the
+   * toast is hovered or focused so keyboard users are not timed out
+   * (WCAG 2.2.1). Releasing restarts the full window.
+   */
+  holdUndo(hold: boolean): void;
 }
 
 /** Real-time window (ms) in which a removal can be undone. */
@@ -196,6 +202,15 @@ export function AppStateProvider({ children, clock }: AppStateProviderProps) {
         clearTimer();
         sessionDispatch({ type: 'DISMISS_UNDO', entryId: entry.id });
       },
+      holdUndo(hold) {
+        const entry = sessionRef.current.undo;
+        clearTimer();
+        if (hold || !entry) return;
+        timerRef.current = setTimeout(() => {
+          timerRef.current = null;
+          sessionDispatch({ type: 'DISMISS_UNDO', entryId: entry.id });
+        }, UNDO_WINDOW_MS);
+      },
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [state, pendingUndo, virtualClock, now, ghosts, stats],
@@ -246,10 +261,10 @@ export function useStats(): StatsView {
 
 /** Pending undo entry plus undo / dismissUndo for a toast. */
 export function useUndo() {
-  const { pendingUndo, undo, dismissUndo } = useAppStateContext();
+  const { pendingUndo, undo, dismissUndo, holdUndo } = useAppStateContext();
   return useMemo(
-    () => ({ pendingUndo, undo, dismissUndo }),
-    [pendingUndo, undo, dismissUndo],
+    () => ({ pendingUndo, undo, dismissUndo, holdUndo }),
+    [pendingUndo, undo, dismissUndo, holdUndo],
   );
 }
 

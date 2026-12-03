@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
 import { GhostSvg } from './GhostSvg';
 import { BanishConfirmDialog } from './BanishConfirmDialog';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -62,11 +62,31 @@ function phaseFromId(id: string): number {
   return (hash % 1000) / 1000;
 }
 
+/**
+ * Keyboard focus would be lost when this ghost unmounts, so pick the next
+ * (or previous) ghost's "Lay to rest" button, falling back to <main>.
+ * Computed before the removal; applied by `focusTarget`.
+ */
+function findFocusTarget(from: HTMLElement): HTMLElement | null {
+  const own = from.closest('[data-testid="ghost"]');
+  const others = Array.from(
+    document.querySelectorAll<HTMLElement>('[data-testid="lay-to-rest"]'),
+  ).filter((b) => b.closest('[data-testid="ghost"]') !== own);
+  const all = Array.from(document.querySelectorAll<HTMLElement>('[data-testid="lay-to-rest"]'));
+  const idx = all.findIndex((b) => b.closest('[data-testid="ghost"]') === own);
+  return others.find((b) => all.indexOf(b) > idx) ?? others[others.length - 1] ?? null;
+}
+
+function focusTarget(target: HTMLElement | null): void {
+  (target ?? document.querySelector<HTMLElement>('main'))?.focus();
+}
+
 export function Ghost({ ghost }: GhostProps) {
   const gradientId = useId();
   const reducedMotion = useReducedMotion();
   const { layToRest, banish } = useAppActions();
   const [confirmingBanish, setConfirmingBanish] = useState(false);
+  const banishTargetRef = useRef<HTMLElement | null>(null);
 
   const { style, bobDuration, breatheDuration, phase } = useMemo(() => {
     const s = ghostStyleFor(ghost.anger, ghost.state);
@@ -170,7 +190,10 @@ export function Ghost({ ghost }: GhostProps) {
       {/* All text below uses the fixed high-contrast dg-* tokens
           (Requirement 9.1) — never the interpolated ghost color. */}
       <div className="flex flex-col items-center gap-1 rounded-lg border border-dg-border bg-dg-surface/95 px-3 py-2 text-center">
-        <h3 className="max-w-[12rem] truncate text-sm font-semibold text-dg-text">
+        <h3
+          className="line-clamp-2 max-w-[12rem] break-words text-sm font-semibold text-dg-text"
+          title={ghost.task.title}
+        >
           {ghost.task.title}
         </h3>
         <p className="text-xs text-dg-muted">{ghost.task.course}</p>
@@ -182,7 +205,7 @@ export function Ghost({ ghost }: GhostProps) {
           {formatRemaining(ghost.remainingMs)}
         </p>
         <span
-          className={`rounded-full border px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider ${
+          className={`rounded-full border px-2 py-0.5 text-xs font-bold uppercase tracking-wider ${
             STATE_BADGE[ghost.state]
           }`}
         >
@@ -193,12 +216,16 @@ export function Ghost({ ghost }: GhostProps) {
       {/* Controls row. Task 12.2 adds the Banish control beside
           "Lay to rest" in this same flex container. */}
       <div
-        className="flex flex-wrap items-center justify-center gap-2"
+        className="flex flex-wrap items-center justify-center gap-2 rounded-lg bg-dg-surface/95 p-1"
         data-testid="ghost-controls"
       >
         <button
           type="button"
-          onClick={() => layToRest(ghost.task.id)}
+          onClick={(e) => {
+            const target = findFocusTarget(e.currentTarget);
+            layToRest(ghost.task.id);
+            focusTarget(target);
+          }}
           aria-label={`Lay to rest: ${ghost.task.title}`}
           className="min-h-11 rounded-md bg-dg-accent/20 px-3 py-1.5 text-xs font-semibold text-dg-accent transition-colors hover:bg-dg-accent/[0.22] focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
           data-testid="lay-to-rest"
@@ -207,7 +234,10 @@ export function Ghost({ ghost }: GhostProps) {
         </button>
         <button
           type="button"
-          onClick={() => setConfirmingBanish(true)}
+          onClick={(e) => {
+            banishTargetRef.current = findFocusTarget(e.currentTarget);
+            setConfirmingBanish(true);
+          }}
           aria-label={`Banish: ${ghost.task.title}`}
           aria-haspopup="dialog"
           className="min-h-11 rounded-md border border-dg-border px-3 py-1.5 text-xs font-semibold text-dg-text transition-colors hover:bg-dg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
@@ -223,6 +253,9 @@ export function Ghost({ ghost }: GhostProps) {
           onConfirm={() => {
             setConfirmingBanish(false);
             banish(ghost.task.id);
+            // After the dialog's own focus-return has run.
+            const target = banishTargetRef.current;
+            setTimeout(() => focusTarget(target), 0);
           }}
         />
       )}

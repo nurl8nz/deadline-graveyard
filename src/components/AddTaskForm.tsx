@@ -159,11 +159,11 @@ export function AddTaskForm({ onClose }: AddTaskFormProps) {
 
   const fieldClass = (field: FieldName): string =>
     'min-h-11 w-full rounded-md border bg-dg-bg px-3 py-2 text-dg-text placeholder:text-dg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent ' +
-    (errors[field] ? 'border-dg-danger' : 'border-dg-border');
+    (errors[field] ? 'border-dg-danger' : 'border-dg-border-strong');
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-dg-bg/80 overflow-y-auto p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-dg-bg/80 overflow-y-auto p-4 backdrop-blur-sm sm:items-center"
       onKeyDown={handleKeyDown}
     >
       <section
@@ -171,7 +171,7 @@ export function AddTaskForm({ onClose }: AddTaskFormProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={`${formId}-title`}
-        className="w-full max-w-md rounded-xl border border-dg-border bg-dg-surface p-6 shadow-2xl"
+        className="m-auto w-full max-w-md rounded-xl border border-dg-border bg-dg-surface p-6 shadow-2xl"
         data-testid="add-task-form"
       >
         <h2 id={`${formId}-title`} className="font-display text-3xl tracking-wide text-dg-text">
@@ -192,6 +192,7 @@ export function AddTaskForm({ onClose }: AddTaskFormProps) {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Essay of Doom"
+              aria-required="true"
               aria-invalid={invalid('title') !== undefined}
               aria-describedby={invalid('title') !== undefined ? `${formId}-title-error` : undefined}
               className={fieldClass('title')}
@@ -214,6 +215,7 @@ export function AddTaskForm({ onClose }: AddTaskFormProps) {
               value={course}
               onChange={(e) => setCourse(e.target.value)}
               placeholder="e.g. CS-351 (Haunted Algorithms)"
+              aria-required="true"
               aria-invalid={invalid('course') !== undefined}
               aria-describedby={invalid('course') !== undefined ? `${formId}-course-error` : undefined}
               className={fieldClass('course')}
@@ -231,6 +233,7 @@ export function AddTaskForm({ onClose }: AddTaskFormProps) {
               <input
                 id={`${formId}-deadline-date`}
                 type="date"
+                aria-label="Doom date"
                 value={deadlineDate}
                 onChange={(e) => setDeadlineDate(e.target.value)}
                 aria-invalid={invalid('deadline') !== undefined}

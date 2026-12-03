@@ -75,7 +75,6 @@ export function AppShell({ initialView = 'house' }: AppShellProps) {
               id={`${baseId}-panel-${tab.id}`}
               aria-labelledby={`${baseId}-tab-${tab.id}`}
               hidden={!active}
-              aria-label={tab.title}
               className="mx-auto w-full max-w-6xl px-4 py-6"
             >
               {active ? views[tab.id] : null}
@@ -83,6 +82,9 @@ export function AppShell({ initialView = 'house' }: AppShellProps) {
           );
         })}
       </main>
+
+      {/* Right after <main> so the Undo button is reached early in tab order. */}
+      <ToastHost />
 
       <button
         type="button"
@@ -95,7 +97,6 @@ export function AppShell({ initialView = 'house' }: AppShellProps) {
       </button>
 
       <TimeTravelPanel />
-      <ToastHost />
       <OnboardingOverlay />
 
       {addFormOpen && <AddTaskForm onClose={() => setAddFormOpen(false)} />}

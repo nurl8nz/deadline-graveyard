@@ -84,7 +84,7 @@ function OnboardingDialog({ onFinish }: { onFinish(): void }) {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-dg-bg/90 p-4"
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-dg-bg/90 p-4 sm:items-center"
       data-testid="onboarding-backdrop"
     >
       <div
@@ -92,7 +92,7 @@ function OnboardingDialog({ onFinish }: { onFinish(): void }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="flex w-full max-w-md flex-col items-center gap-3 rounded-lg border border-dg-border bg-dg-surface p-6 text-center text-dg-text shadow-xl"
+        className="m-auto flex w-full max-w-md flex-col items-center gap-3 rounded-lg border border-dg-border bg-dg-surface p-6 text-center text-dg-text shadow-xl"
         data-testid="onboarding-overlay"
       >
         <motion.div
@@ -154,7 +154,7 @@ function OnboardingDialog({ onFinish }: { onFinish(): void }) {
           <button
             type="button"
             onClick={() => act('next')}
-            className={`${btn} border border-dg-border bg-dg-accent/20 text-dg-accent hover:bg-dg-accent/25`}
+            className={`${btn} border border-dg-border bg-dg-accent/20 text-dg-accent hover:bg-dg-accent/[0.22]`}
           >
             {isLast ? 'Start haunting' : 'Next'}
           </button>

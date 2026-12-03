@@ -19,6 +19,8 @@
   --color-dg-bg: #0b0a12;
   --color-dg-surface: #16141f;
   --color-dg-border: #2e2a44;
+  /* Form-control borders: >= 3:1 on bg and surface (WCAG 1.4.11). */
+  --color-dg-border-strong: #6f6a8c;
   --color-dg-text: #f2eefc;
   --color-dg-muted: #b9b3cc;
   --color-dg-accent: #a78bfa;
@@ -66,6 +68,7 @@ body {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
 }
@@ -97,7 +100,7 @@ body {
 /* Touch targets >= 44px on small screens. */
 @media (max-width: 767px) {
   button,
-  input,
+  input:not([type='checkbox']):not([type='radio']),
   select,
   [role="tab"] {
     min-height: 44px;

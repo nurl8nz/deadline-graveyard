@@ -120,7 +120,7 @@ export function PoltergeistShake({ ghost, children }: PoltergeistShakeProps) {
           role="status"
           aria-label="Overdue"
           data-testid="overdue-badge"
-          className="absolute -top-3 z-10 rounded-full bg-dg-danger px-2.5 py-0.5 text-[0.65rem] font-black uppercase tracking-widest text-dg-bg"
+          className="absolute -top-3 z-10 rounded-full bg-dg-danger px-2.5 py-0.5 text-xs font-black uppercase tracking-widest text-dg-bg"
         >
           Overdue
         </span>

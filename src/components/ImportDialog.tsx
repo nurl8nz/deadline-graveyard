@@ -124,13 +124,13 @@ export function ImportDialog({ onClose }: ImportDialogProps) {
         </div>
 
         {error && (
-          <p role="alert" className="mt-3 text-sm text-dg-danger" data-testid="import-error">
+          <p role="alert" className="mt-3 text-sm text-dg-danger-text" data-testid="import-error">
             {error}
           </p>
         )}
 
         {items && items.length === 0 && (
-          <p className="mt-3 text-sm text-dg-muted" data-testid="import-empty">
+          <p role="status" className="mt-3 text-sm text-dg-muted" data-testid="import-empty">
             No upcoming events were found in this file.
           </p>
         )}

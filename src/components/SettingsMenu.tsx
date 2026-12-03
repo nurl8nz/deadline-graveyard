@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useOptionalSettings } from '../settings';
 import { currentPermission, isNotificationSupported, requestPermission } from '../alerts/notifier';
 import { isSoundSupported, unlock } from '../sound/soundEngine';
@@ -20,6 +20,10 @@ export function SettingsMenu() {
     () => isNotificationSupported() && currentPermission() === 'denied',
   );
 
+  const groupRef = useRef<HTMLDivElement>(null);
+  const soundRef = useRef<HTMLButtonElement>(null);
+  const [announcement, setAnnouncement] = useState('');
+
   if (!settingsCtx) return null;
   const { settings, updateSettings } = settingsCtx;
 
@@ -32,6 +36,9 @@ export function SettingsMenu() {
     if (result === 'granted') {
       setDenied(false);
       updateSettings({ alertsEnabled: true });
+      setAnnouncement('Ghost alerts enabled.');
+      // The button unmounts once alerts are on; keep keyboard focus in the group.
+      setTimeout(() => (soundRef.current ?? groupRef.current)?.focus(), 0);
     } else if (result === 'denied') {
       setDenied(true);
     }
@@ -44,11 +51,16 @@ export function SettingsMenu() {
 
   return (
     <div
+      ref={groupRef}
+      tabIndex={-1}
       role="group"
       aria-label="Settings"
       data-testid="settings-menu"
-      className="flex basis-full flex-wrap items-center gap-2 md:basis-auto"
+      className="flex basis-full flex-wrap items-center gap-2 focus:outline-none md:basis-auto"
     >
+      <span role="status" className="sr-only">
+        {announcement}
+      </span>
       {showAlerts && (
         <>
           <button type="button" onClick={onEnableAlerts} className={BUTTON_CLASS} data-testid="enable-alerts">
@@ -63,6 +75,7 @@ export function SettingsMenu() {
       )}
       {showSound && (
         <button
+          ref={soundRef}
           type="button"
           role="switch"
           aria-checked={settings.soundEnabled}
