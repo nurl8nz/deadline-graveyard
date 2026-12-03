@@ -6,7 +6,7 @@ Build the Deadline Graveyard app as a client-side React + Vite + TypeScript appl
 
 ## Tasks
 
-- [ ] 1. Scaffold Vite + React + TypeScript project with Tailwind, Framer Motion, and test tooling
+- [x] 1. Scaffold Vite + React + TypeScript project with Tailwind, Framer Motion, and test tooling
   - Initialize Vite React-TS project in the existing repo folder, preserving LICENSE and README.md
   - Install and configure Tailwind CSS, Framer Motion, Vitest (jsdom environment), fast-check, React Testing Library
   - Configure `tsc --noEmit` type-check script, `vitest --run` test script, and `vite build` script
