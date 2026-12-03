@@ -219,6 +219,44 @@
         "chatSessionId": "sess_4800aaa9-bf1f-43a7-8e08-0b39b71da9d0",
         "timestamp": 1796321703562
       }
+    ],
+    "7.1 Implement `ghostStyleFor(anger, state)` in `src/visual/ghostStyle.ts` (scale 1.0–1.6, speed 1.0–3.0, color pale #e8e8f0 → green #7bd88f → red #e05252 lerp; text uses fixed high-contrast tokens, never the interpolated color)": [
+      {
+        "executionId": "5efc5901-2813-4a07-82bb-22767e8ab793",
+        "chatSessionId": "sess_985bdcd0-e0a4-449b-9c86-2d59f3944e22",
+        "timestamp": 1796321776704
+      },
+      {
+        "executionId": "5efc5901-2813-4a07-82bb-22767e8ab793",
+        "chatSessionId": "sess_985bdcd0-e0a4-449b-9c86-2d59f3944e22",
+        "timestamp": 1796321842399
+      }
+    ],
+    "7. Implement ghost visual mapping": [
+      {
+        "executionId": "5efc5901-2813-4a07-82bb-22767e8ab793",
+        "chatSessionId": "sess_985bdcd0-e0a4-449b-9c86-2d59f3944e22",
+        "timestamp": 1796321842448
+      }
+    ],
+    "8.1 Implement `computeStreak`, `computeLaidToRestCount`, `mostHauntedCourse` in `src/domain/stats.ts`": [
+      {
+        "executionId": "fb7f8e7e-f7c6-448f-bb7a-c5f892d045b3",
+        "chatSessionId": "sess_f958a9d6-c5f8-44b2-bee8-77df706a92c8",
+        "timestamp": 1796321856056
+      },
+      {
+        "executionId": "fb7f8e7e-f7c6-448f-bb7a-c5f892d045b3",
+        "chatSessionId": "sess_f958a9d6-c5f8-44b2-bee8-77df706a92c8",
+        "timestamp": 1796321904388
+      }
+    ],
+    "8. Implement stats functions": [
+      {
+        "executionId": "fb7f8e7e-f7c6-448f-bb7a-c5f892d045b3",
+        "chatSessionId": "sess_f958a9d6-c5f8-44b2-bee8-77df706a92c8",
+        "timestamp": 1796321904423
+      }
     ]
   }
 }

@@ -80,16 +80,16 @@ Build the Deadline Graveyard app as a client-side React + Vite + TypeScript appl
     - **Validates: Requirements 6.7, 6.8**
     - fast-check: BANISH removes the task, tombstones unchanged, no new tombstone; cancel (no action) leaves state unchanged
 
-- [ ] 7. Implement ghost visual mapping
-  - [ ] 7.1 Implement `ghostStyleFor(anger, state)` in `src/visual/ghostStyle.ts` (scale 1.0–1.6, speed 1.0–3.0, color pale #e8e8f0 → green #7bd88f → red #e05252 lerp; text uses fixed high-contrast tokens, never the interpolated color)
+- [x] 7. Implement ghost visual mapping
+  - [x] 7.1 Implement `ghostStyleFor(anger, state)` in `src/visual/ghostStyle.ts` (scale 1.0–1.6, speed 1.0–3.0, color pale #e8e8f0 → green #7bd88f → red #e05252 lerp; text uses fixed high-contrast tokens, never the interpolated color)
     - _Requirements: 4.2, 4.3, 4.4, 9.1_
   - [ ]* 7.2 Write property test for ghost visual monotonicity and bounds
     - **Property 10: Ghost visual parameters monotone and bounded**
     - **Validates: Requirements 4.2, 4.4**
     - fast-check: for anger a1 <= a2, scale and speed are non-decreasing and stay within documented ranges
 
-- [ ] 8. Implement stats functions
-  - [ ] 8.1 Implement `computeStreak`, `computeLaidToRestCount`, `mostHauntedCourse` in `src/domain/stats.ts`
+- [x] 8. Implement stats functions
+  - [x] 8.1 Implement `computeStreak`, `computeLaidToRestCount`, `mostHauntedCourse` in `src/domain/stats.ts`
     - Streak: consecutive local calendar days ending today (or yesterday if no completion today) each with ≥1 completion; 0 if none. Most haunted: course with greatest active ghost + poltergeist count; null if no active tasks
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5_
   - [ ]* 8.2 Write property test for streak model equivalence
