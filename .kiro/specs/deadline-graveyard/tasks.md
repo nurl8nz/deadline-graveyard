@@ -13,14 +13,14 @@ Build the Deadline Graveyard app as a client-side React + Vite + TypeScript appl
   - Create source directory layout: `src/domain`, `src/state`, `src/clock`, `src/persistence`, `src/visual`, `src/components`, `src/test`
   - _Requirements: 10.1, 10.2, 10.3, 10.4_
 
-- [ ] 2. Implement pure domain types and anger engine
-  - [ ] 2.1 Create `src/domain/types.ts` with Task, Tombstone, AppState (versioned, `version: 1`), TaskInput, ValidationError types
+- [x] 2. Implement pure domain types and anger engine
+  - [x] 2.1 Create `src/domain/types.ts` with Task, Tombstone, AppState (versioned, `version: 1`), TaskInput, ValidationError types
     - Task: id (uuid), title (trimmed, non-empty), course (non-empty), createdAt, deadline (ms epoch)
     - _Requirements: 1.4, 1.5, 8.1_
-  - [ ] 2.2 Implement `computeAnger(created, deadline, now)` in `src/domain/anger.ts`
+  - [x] 2.2 Implement `computeAnger(created, deadline, now)` in `src/domain/anger.ts`
     - Formula: clamp(1 - (deadline - now) / (deadline - created), 0, 1); return 1 when deadline <= created (no division by zero); return 1 when now >= deadline; return 0 when now <= created
     - _Requirements: 2.1, 2.2, 2.4, 2.5, 2.6_
-  - [ ] 2.3 Implement `classifyState(remainingMs)` in `src/domain/angerState.ts` with the boundary table
+  - [x] 2.3 Implement `classifyState(remainingMs)` in `src/domain/angerState.ts` with the boundary table
     - r > 72h calm; 24h < r ≤ 72h restless; 3h < r ≤ 24h angry; 0 ≤ r ≤ 3h furious; evaluated most-urgent-down for overlap resolution
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5_
   - [ ]* 2.4 Write property tests for computeAnger bounds and formula conformance
@@ -35,7 +35,7 @@ Build the Deadline Graveyard app as a client-side React + Vite + TypeScript appl
     - **Property 3: State classification totality and boundary correctness**
     - **Validates: Requirements 3.1–3.5, 5.1**
     - fast-check: classifyState returns exactly one of the four states for all remaining values; boundary values 72h, 24h, 3h, 0 map per the table; poltergeist iff deadline - now < 0 (isPoltergeist)
-  - [ ] 2.7 Implement `isPoltergeist(task, now)` and `validateTaskInput(input, now)` in `src/domain/task.ts`
+  - [x] 2.7 Implement `isPoltergeist(task, now)` and `validateTaskInput(input, now)` in `src/domain/task.ts`
     - Poltergeist: deadline < now. Validation errors: EMPTY_TITLE (title empty after trim), DEADLINE_IN_PAST (deadline <= now)
     - _Requirements: 1.2, 1.3, 5.1_
   - [ ]* 2.8 Write property test for task input validation

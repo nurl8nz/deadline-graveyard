@@ -12,6 +12,66 @@
         "chatSessionId": "sess_1981095e-e535-446e-bdec-8eecd257b800",
         "timestamp": 1796320117034
       }
+    ],
+    "2. Implement pure domain types and anger engine": [
+      {
+        "executionId": "07050d0c-226e-4ca0-8990-98468173493f",
+        "chatSessionId": "sess_621ff930-c3f4-449d-9e70-9dc84d4a7328",
+        "timestamp": 1796320194566
+      },
+      {
+        "executionId": "07050d0c-226e-4ca0-8990-98468173493f",
+        "chatSessionId": "sess_621ff930-c3f4-449d-9e70-9dc84d4a7328",
+        "timestamp": 1796320319128
+      }
+    ],
+    "2.1 Create `src/domain/types.ts` with Task, Tombstone, AppState (versioned, `version: 1`), TaskInput, ValidationError types": [
+      {
+        "executionId": "07050d0c-226e-4ca0-8990-98468173493f",
+        "chatSessionId": "sess_621ff930-c3f4-449d-9e70-9dc84d4a7328",
+        "timestamp": 1796320198939
+      },
+      {
+        "executionId": "07050d0c-226e-4ca0-8990-98468173493f",
+        "chatSessionId": "sess_621ff930-c3f4-449d-9e70-9dc84d4a7328",
+        "timestamp": 1796320318982
+      }
+    ],
+    "2.2 Implement `computeAnger(created, deadline, now)` in `src/domain/anger.ts`": [
+      {
+        "executionId": "07050d0c-226e-4ca0-8990-98468173493f",
+        "chatSessionId": "sess_621ff930-c3f4-449d-9e70-9dc84d4a7328",
+        "timestamp": 1796320198974
+      },
+      {
+        "executionId": "07050d0c-226e-4ca0-8990-98468173493f",
+        "chatSessionId": "sess_621ff930-c3f4-449d-9e70-9dc84d4a7328",
+        "timestamp": 1796320319023
+      }
+    ],
+    "2.3 Implement `classifyState(remainingMs)` in `src/domain/angerState.ts` with the boundary table": [
+      {
+        "executionId": "07050d0c-226e-4ca0-8990-98468173493f",
+        "chatSessionId": "sess_621ff930-c3f4-449d-9e70-9dc84d4a7328",
+        "timestamp": 1796320199007
+      },
+      {
+        "executionId": "07050d0c-226e-4ca0-8990-98468173493f",
+        "chatSessionId": "sess_621ff930-c3f4-449d-9e70-9dc84d4a7328",
+        "timestamp": 1796320319061
+      }
+    ],
+    "2.7 Implement `isPoltergeist(task, now)` and `validateTaskInput(input, now)` in `src/domain/task.ts`": [
+      {
+        "executionId": "07050d0c-226e-4ca0-8990-98468173493f",
+        "chatSessionId": "sess_621ff930-c3f4-449d-9e70-9dc84d4a7328",
+        "timestamp": 1796320199040
+      },
+      {
+        "executionId": "07050d0c-226e-4ca0-8990-98468173493f",
+        "chatSessionId": "sess_621ff930-c3f4-449d-9e70-9dc84d4a7328",
+        "timestamp": 1796320319097
+      }
     ]
   }
 }
