@@ -59,8 +59,8 @@ Build the Deadline Graveyard app as a client-side React + Vite + TypeScript appl
     - **Validates: Requirements 8.4**
     - fast-check: for all invalid strings, deserialize returns empty initial state without throwing
 
-- [ ] 5. Implement injectable virtual clock
-  - [ ] 5.1 Implement `useVirtualClock` in `src/clock/useVirtualClock.ts` plus MockClock/FixedClock test doubles implementing the same `now()` interface
+- [x] 5. Implement injectable virtual clock
+  - [x] 5.1 Implement `useVirtualClock` in `src/clock/useVirtualClock.ts` plus MockClock/FixedClock test doubles implementing the same `now()` interface
     - now(): real time + offset; offset clamped to [0, 7 days]; setOffset triggers immediate recompute; tick at most 30s (default 5s) via setInterval; offset is component state only (never serialized, resets to 0 on reload)
     - _Requirements: 2.7, 2.8, 12.2, 12.4, 12.6_
   - [ ]* 5.2 Write unit tests for the virtual clock

@@ -148,6 +148,30 @@
         "chatSessionId": "sess_2be10215-4fba-42fd-80a1-aef9cfb02dae",
         "timestamp": 1796320839127
       }
+    ],
+    "5. Implement injectable virtual clock": [
+      {
+        "executionId": "70e0f3ff-1c14-46c4-8299-61e8d2d006ac",
+        "chatSessionId": "sess_e434ae64-2ebd-4b67-b9f8-75b28e79fc83",
+        "timestamp": 1796320891857
+      },
+      {
+        "executionId": "70e0f3ff-1c14-46c4-8299-61e8d2d006ac",
+        "chatSessionId": "sess_e434ae64-2ebd-4b67-b9f8-75b28e79fc83",
+        "timestamp": 1796320963844
+      }
+    ],
+    "5.1 Implement `useVirtualClock` in `src/clock/useVirtualClock.ts` plus MockClock/FixedClock test doubles implementing the same `now()` interface": [
+      {
+        "executionId": "70e0f3ff-1c14-46c4-8299-61e8d2d006ac",
+        "chatSessionId": "sess_e434ae64-2ebd-4b67-b9f8-75b28e79fc83",
+        "timestamp": 1796320898127
+      },
+      {
+        "executionId": "70e0f3ff-1c14-46c4-8299-61e8d2d006ac",
+        "chatSessionId": "sess_e434ae64-2ebd-4b67-b9f8-75b28e79fc83",
+        "timestamp": 1796320963811
+      }
     ]
   }
 }
