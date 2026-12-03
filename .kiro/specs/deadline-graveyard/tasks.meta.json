@@ -356,6 +356,25 @@
         "executionId": "fc244c1e-06b1-4f21-9037-32d67a93f42e",
         "chatSessionId": "sess_2218c837-180d-43ec-855e-b11223b847cf",
         "timestamp": 1796323981337
+      },
+      {
+        "executionId": "fc244c1e-06b1-4f21-9037-32d67a93f42e",
+        "chatSessionId": "sess_2218c837-180d-43ec-855e-b11223b847cf",
+        "timestamp": 1796324027145
+      }
+    ],
+    "12. Implement lay-to-rest, banish, and Graveyard view": [
+      {
+        "executionId": "fc244c1e-06b1-4f21-9037-32d67a93f42e",
+        "chatSessionId": "sess_2218c837-180d-43ec-855e-b11223b847cf",
+        "timestamp": 1796324027185
+      }
+    ],
+    "13.1 Implement `StatsView` with `LaidToRestCount`, `StreakCard`, and `MostHauntedCourseCard`": [
+      {
+        "executionId": "fc244c1e-06b1-4f21-9037-32d67a93f42e",
+        "chatSessionId": "sess_2218c837-180d-43ec-855e-b11223b847cf",
+        "timestamp": 1796324027783
       }
     ]
   }

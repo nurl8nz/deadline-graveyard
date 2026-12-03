@@ -125,11 +125,11 @@ Build the Deadline Graveyard app as a client-side React + Vite + TypeScript appl
     - Empty state renders with CTA, CTA opens form; mocked past-now clock renders poltergeist visual; reduced-motion mocked → no shake animation, badge shown; ghost visual attributes vary with anger/state (snapshotted via ghostStyleFor)
     - _Requirements: 4.1, 4.5, 4.6, 5.1, 5.2, 5.3_
 
-- [ ] 12. Implement lay-to-rest, banish, and Graveyard view
+- [x] 12. Implement lay-to-rest, banish, and Graveyard view
   - [x] 12.1 Implement lay-to-rest control on Ghost (fade-out via Framer Motion, direct transition under reduced motion) and `GraveyardView` with `TombstoneList` / `Tombstone` showing title, course, completion date
     - LAY_TO_REST dispatch with completedAt = clock.now(); ghost stops rendering including poltergeist shake
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5_
-  - [-] 12.2 Implement `BanishConfirmDialog` and banish control
+  - [x] 12.2 Implement `BanishConfirmDialog` and banish control
     - Confirmation required before delete; confirm dispatches BANISH (no tombstone); cancel keeps task unchanged; dialog labeled and keyboard-operable
     - _Requirements: 6.6, 6.7, 6.8, 9.3, 9.5_
   - [ ]* 12.3 Write component tests for lay-to-rest, tombstones, and banish flow
@@ -137,7 +137,7 @@ Build the Deadline Graveyard app as a client-side React + Vite + TypeScript appl
     - _Requirements: 6.1, 6.2, 6.6, 6.7, 6.8, 7.1_
 
 - [ ] 13. Implement Stats view
-  - [ ] 13.1 Implement `StatsView` with `LaidToRestCount`, `StreakCard`, and `MostHauntedCourseCard`
+  - [-] 13.1 Implement `StatsView` with `LaidToRestCount`, `StreakCard`, and `MostHauntedCourseCard`
     - Count of laid-to-rest tasks; streak from completion timestamps; most haunted course from active ghosts + poltergeists; "no haunted course" message when none active
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5_
   - [ ]* 13.2 Write unit/component tests for Stats view
