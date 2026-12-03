@@ -159,8 +159,8 @@ Build the Deadline Graveyard app as a client-side React + Vite + TypeScript appl
     - Contrast ratio check on token palette (≥ 4.5:1 normal text); icon-only buttons expose accessible labels; tab/keyboard interaction reaches and operates all controls
     - _Requirements: 9.1, 9.3, 9.5_
 
-- [ ] 16. Final verification
-  - [ ] 16.1 Run full verification: `tsc --noEmit`, `vitest --run` (all property, unit, and component tests), and `vite build`
+- [x] 16. Final verification
+  - [x] 16.1 Run full verification: `tsc --noEmit`, `vitest --run` (all property, unit, and component tests), and `vite build`
     - Confirm all tests pass and the production build succeeds; confirm LICENSE and README.md untouched
     - _Requirements: 10.1, 10.4, 11.1, 11.2, 11.3, 11.4_
 
@@ -171,8 +171,8 @@ Build the Deadline Graveyard app as a client-side React + Vite + TypeScript appl
   - [x] 18.1 Haunted house scene background (night sky gradient, glowing moon, drifting fog layers at the bottom, faint stars, haunted house silhouette) and custom inline SVG ghosts with distinct faces per state (calm smile, restless worried eyes, angry frown with brows, furious fangs and glowing red eyes); poltergeists flicker with a cracked/tattered look
   - [x] 18.2 Graveyard view tombstones as engraved-looking SVG, grass and fog, ascending fade animation on lay-to-rest; Creepster (headings) + Inter (body) Google Fonts, spooky micro-copy, prefers-reduced-motion everywhere, WCAG AA text contrast, mobile layout under 768px
 
-- [ ] 19. Write README.md
-  - [-] 19.1 Project pitch, feature list with emoji, anger formula, Time Travel demo mode docs (Shift+T, summon demo ghosts), tech stack, how Kiro was used (spec-driven development, steering, agent hook, property-based tests with fast-check), setup instructions; keep existing license reference
+- [x] 19. Write README.md
+  - [x] 19.1 Project pitch, feature list with emoji, anger formula, Time Travel demo mode docs (Shift+T, summon demo ghosts), tech stack, how Kiro was used (spec-driven development, steering, agent hook, property-based tests with fast-check), setup instructions; keep existing license reference
 
 ## Notes
 
