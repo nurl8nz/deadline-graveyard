@@ -23,15 +23,15 @@ Build the Deadline Graveyard app as a client-side React + Vite + TypeScript appl
   - [x] 2.3 Implement `classifyState(remainingMs)` in `src/domain/angerState.ts` with the boundary table
     - r > 72h calm; 24h < r ≤ 72h restless; 3h < r ≤ 24h angry; 0 ≤ r ≤ 3h furious; evaluated most-urgent-down for overlap resolution
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5_
-  - [ ]* 2.4 Write property tests for computeAnger bounds and formula conformance
+  - [x]* 2.4 Write property tests for computeAnger bounds and formula conformance
     - **Property 1: Anger bounds and formula conformance**
     - **Validates: Requirements 2.1, 2.2, 2.4, 2.5, 2.6, 11.1**
     - fast-check: for all generated created/deadline/now orderings, result ∈ [0, 1]; anchors: deadline==created → 1, now>=deadline → 1, full time remaining → 0
-  - [ ]* 2.5 Write property test for anger monotonicity
+  - [x]* 2.5 Write property test for anger monotonicity
     - **Property 2: Anger monotonicity**
     - **Validates: Requirements 2.3, 11.2**
     - fast-check: for all tasks and now1 <= now2, computeAnger(..., now2) >= computeAnger(..., now1)
-  - [ ]* 2.6 Write property test for classification totality and boundaries
+  - [x]* 2.6 Write property test for classification totality and boundaries
     - **Property 3: State classification totality and boundary correctness**
     - **Validates: Requirements 3.1–3.5, 5.1**
     - fast-check: classifyState returns exactly one of the four states for all remaining values; boundary values 72h, 24h, 3h, 0 map per the table; poltergeist iff deadline - now < 0 (isPoltergeist)
@@ -43,7 +43,7 @@ Build the Deadline Graveyard app as a client-side React + Vite + TypeScript appl
     - **Validates: Requirements 1.2, 1.3**
     - fast-check: whitespace-only title fails; deadline <= now fails; valid input succeeds
 
-- [ ] 3. Checkpoint - Domain layer verified
+- [x] 3. Checkpoint - Domain layer verified
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 4. Implement persistence layer with corrupt-data recovery

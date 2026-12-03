@@ -1,5 +1,14 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "2.4 Write property tests for computeAnger bounds and formula conformance": {
+      "status": "passed",
+      "lastRunTimestamp": 1796320578530
+    },
+    "2.6 Write property test for classification totality and boundaries": {
+      "status": "passed",
+      "lastRunTimestamp": 1796320616056
+    }
+  },
   "executionHistory": {
     "1. Scaffold Vite + React + TypeScript project with Tailwind, Framer Motion, and test tooling": [
       {
@@ -71,6 +80,54 @@
         "executionId": "07050d0c-226e-4ca0-8990-98468173493f",
         "chatSessionId": "sess_621ff930-c3f4-449d-9e70-9dc84d4a7328",
         "timestamp": 1796320319097
+      }
+    ],
+    "2.4 Write property tests for computeAnger bounds and formula conformance": [
+      {
+        "executionId": "a14e59e6-d036-4bb3-8a4d-13ec6f9b3683",
+        "chatSessionId": "sess_621ff930-c3f4-449d-9e70-9dc84d4a7328",
+        "timestamp": 1796320394384
+      },
+      {
+        "executionId": "a14e59e6-d036-4bb3-8a4d-13ec6f9b3683",
+        "chatSessionId": "sess_621ff930-c3f4-449d-9e70-9dc84d4a7328",
+        "timestamp": 1796320622114
+      }
+    ],
+    "2.5 Write property test for anger monotonicity": [
+      {
+        "executionId": "a14e59e6-d036-4bb3-8a4d-13ec6f9b3683",
+        "chatSessionId": "sess_621ff930-c3f4-449d-9e70-9dc84d4a7328",
+        "timestamp": 1796320394458
+      },
+      {
+        "executionId": "a14e59e6-d036-4bb3-8a4d-13ec6f9b3683",
+        "chatSessionId": "sess_621ff930-c3f4-449d-9e70-9dc84d4a7328",
+        "timestamp": 1796320622164
+      }
+    ],
+    "2.6 Write property test for classification totality and boundaries": [
+      {
+        "executionId": "a14e59e6-d036-4bb3-8a4d-13ec6f9b3683",
+        "chatSessionId": "sess_621ff930-c3f4-449d-9e70-9dc84d4a7328",
+        "timestamp": 1796320394514
+      },
+      {
+        "executionId": "a14e59e6-d036-4bb3-8a4d-13ec6f9b3683",
+        "chatSessionId": "sess_621ff930-c3f4-449d-9e70-9dc84d4a7328",
+        "timestamp": 1796320622198
+      }
+    ],
+    "3. Checkpoint - Domain layer verified": [
+      {
+        "executionId": "a14e59e6-d036-4bb3-8a4d-13ec6f9b3683",
+        "chatSessionId": "sess_621ff930-c3f4-449d-9e70-9dc84d4a7328",
+        "timestamp": 1796320623640
+      },
+      {
+        "executionId": "a14e59e6-d036-4bb3-8a4d-13ec6f9b3683",
+        "chatSessionId": "sess_621ff930-c3f4-449d-9e70-9dc84d4a7328",
+        "timestamp": 1796320666459
       }
     ]
   }
