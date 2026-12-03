@@ -1,8 +1,9 @@
-import { useId, useMemo } from 'react';
+import { useId, useMemo, useState } from 'react';
+import { BanishConfirmDialog } from './BanishConfirmDialog';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ghostStyleFor } from '../../../visual/ghostStyle';
 import type { AngerState } from '../../../domain/angerState';
-import type { GhostView } from '../../../state';
+import { useAppActions, type GhostView } from '../../../state';
 
 /**
  * A single ghost, visualized from its derived GhostView (anger, state,
@@ -63,6 +64,8 @@ function phaseFromId(id: string): number {
 export function Ghost({ ghost }: GhostProps) {
   const gradientId = useId();
   const reducedMotion = useReducedMotion();
+  const { layToRest, banish } = useAppActions();
+  const [confirmingBanish, setConfirmingBanish] = useState(false);
 
   const { style, bobDuration, breatheDuration, phase } = useMemo(() => {
     const s = ghostStyleFor(ghost.anger, ghost.state);
@@ -95,7 +98,13 @@ export function Ghost({ ghost }: GhostProps) {
         // Requirement 4.2: scale grows with anger (1.0–1.6).
         scale: style.scale,
       }}
-      exit={{ opacity: 0, scale: 0.5, y: -30 }}
+      // Lay-to-rest fade-out (Requirement 6.2); under reduced motion the
+      // ghost leaves directly with no transition (Requirement 6.5).
+      exit={
+        reducedMotion
+          ? { opacity: 0, transition: { duration: 0 } }
+          : { opacity: 0, scale: 0.5, y: -30, transition: { duration: 0.5 } }
+      }
       transition={{ type: 'spring', stiffness: 90, damping: 16 }}
       whileHover={reducedMotion ? undefined : { scale: style.scale * 1.06, y: -6 }}
       className="group relative flex w-44 flex-col items-center gap-2 sm:w-52"
@@ -254,6 +263,43 @@ export function Ghost({ ghost }: GhostProps) {
           {isPoltergeist ? 'Poltergeist' : ghost.state}
         </span>
       </div>
+
+      {/* Controls row. Task 12.2 adds the Banish control beside
+          "Lay to rest" in this same flex container. */}
+      <div
+        className="flex flex-wrap items-center justify-center gap-2"
+        data-testid="ghost-controls"
+      >
+        <button
+          type="button"
+          onClick={() => layToRest(ghost.task.id)}
+          aria-label={`Lay to rest: ${ghost.task.title}`}
+          className="rounded-md bg-dg-accent/20 px-3 py-1.5 text-xs font-semibold text-dg-accent transition-colors hover:bg-dg-accent/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
+          data-testid="lay-to-rest"
+        >
+          Lay to rest
+        </button>
+        <button
+          type="button"
+          onClick={() => setConfirmingBanish(true)}
+          aria-label={`Banish: ${ghost.task.title}`}
+          aria-haspopup="dialog"
+          className="rounded-md border border-dg-border px-3 py-1.5 text-xs font-semibold text-dg-text transition-colors hover:bg-dg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-dg-accent"
+          data-testid="banish"
+        >
+          Banish
+        </button>
+      </div>
+      {confirmingBanish && (
+        <BanishConfirmDialog
+          taskTitle={ghost.task.title}
+          onCancel={() => setConfirmingBanish(false)}
+          onConfirm={() => {
+            setConfirmingBanish(false);
+            banish(ghost.task.id);
+          }}
+        />
+      )}
     </motion.article>
   );
 }

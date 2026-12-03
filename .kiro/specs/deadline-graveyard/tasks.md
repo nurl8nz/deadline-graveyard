@@ -126,10 +126,10 @@ Build the Deadline Graveyard app as a client-side React + Vite + TypeScript appl
     - _Requirements: 4.1, 4.5, 4.6, 5.1, 5.2, 5.3_
 
 - [ ] 12. Implement lay-to-rest, banish, and Graveyard view
-  - [ ] 12.1 Implement lay-to-rest control on Ghost (fade-out via Framer Motion, direct transition under reduced motion) and `GraveyardView` with `TombstoneList` / `Tombstone` showing title, course, completion date
+  - [x] 12.1 Implement lay-to-rest control on Ghost (fade-out via Framer Motion, direct transition under reduced motion) and `GraveyardView` with `TombstoneList` / `Tombstone` showing title, course, completion date
     - LAY_TO_REST dispatch with completedAt = clock.now(); ghost stops rendering including poltergeist shake
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5_
-  - [ ] 12.2 Implement `BanishConfirmDialog` and banish control
+  - [-] 12.2 Implement `BanishConfirmDialog` and banish control
     - Confirmation required before delete; confirm dispatches BANISH (no tombstone); cancel keeps task unchanged; dialog labeled and keyboard-operable
     - _Requirements: 6.6, 6.7, 6.8, 9.3, 9.5_
   - [ ]* 12.3 Write component tests for lay-to-rest, tombstones, and banish flow
@@ -164,8 +164,8 @@ Build the Deadline Graveyard app as a client-side React + Vite + TypeScript appl
     - Confirm all tests pass and the production build succeeds; confirm LICENSE and README.md untouched
     - _Requirements: 10.1, 10.4, 11.1, 11.2, 11.3, 11.4_
 
-- [ ] 17. Fix Safari deadline parsing in AddTaskForm
-  - [-] 17.1 Build the deadline Date from numeric parts (new Date(y, m-1, d, hh, mm)) instead of parsing a combined string, so a valid future deadline is accepted in Safari, Chrome and Firefox; run the full test suite to verify
+- [x] 17. Fix Safari deadline parsing in AddTaskForm
+  - [x] 17.1 Build the deadline Date from numeric parts (new Date(y, m-1, d, hh, mm)) instead of parsing a combined string, so a valid future deadline is accepted in Safari, Chrome and Firefox; run the full test suite to verify
 
 - [ ] 18. Costume Contest visual polish
   - [ ] 18.1 Haunted house scene background (night sky gradient, glowing moon, drifting fog layers at the bottom, faint stars, haunted house silhouette) and custom inline SVG ghosts with distinct faces per state (calm smile, restless worried eyes, angry frown with brows, furious fangs and glowing red eyes); poltergeists flicker with a cracked/tattered look

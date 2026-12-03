@@ -325,6 +325,37 @@
         "executionId": "fc244c1e-06b1-4f21-9037-32d67a93f42e",
         "chatSessionId": "sess_2218c837-180d-43ec-855e-b11223b847cf",
         "timestamp": 1796323898294
+      },
+      {
+        "executionId": "fc244c1e-06b1-4f21-9037-32d67a93f42e",
+        "chatSessionId": "sess_2218c837-180d-43ec-855e-b11223b847cf",
+        "timestamp": 1796323930991
+      }
+    ],
+    "17. Fix Safari deadline parsing in AddTaskForm": [
+      {
+        "executionId": "fc244c1e-06b1-4f21-9037-32d67a93f42e",
+        "chatSessionId": "sess_2218c837-180d-43ec-855e-b11223b847cf",
+        "timestamp": 1796323931027
+      }
+    ],
+    "12.1 Implement lay-to-rest control on Ghost (fade-out via Framer Motion, direct transition under reduced motion) and `GraveyardView` with `TombstoneList` / `Tombstone` showing title, course, completion date": [
+      {
+        "executionId": "fc244c1e-06b1-4f21-9037-32d67a93f42e",
+        "chatSessionId": "sess_2218c837-180d-43ec-855e-b11223b847cf",
+        "timestamp": 1796323934969
+      },
+      {
+        "executionId": "fc244c1e-06b1-4f21-9037-32d67a93f42e",
+        "chatSessionId": "sess_2218c837-180d-43ec-855e-b11223b847cf",
+        "timestamp": 1796323979794
+      }
+    ],
+    "12.2 Implement `BanishConfirmDialog` and banish control": [
+      {
+        "executionId": "fc244c1e-06b1-4f21-9037-32d67a93f42e",
+        "chatSessionId": "sess_2218c837-180d-43ec-855e-b11223b847cf",
+        "timestamp": 1796323981337
       }
     ]
   }
