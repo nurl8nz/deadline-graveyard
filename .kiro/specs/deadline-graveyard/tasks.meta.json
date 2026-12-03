@@ -444,6 +444,25 @@
         "executionId": "fc244c1e-06b1-4f21-9037-32d67a93f42e",
         "chatSessionId": "sess_2218c837-180d-43ec-855e-b11223b847cf",
         "timestamp": 1796324394480
+      },
+      {
+        "executionId": "fc244c1e-06b1-4f21-9037-32d67a93f42e",
+        "chatSessionId": "sess_2218c837-180d-43ec-855e-b11223b847cf",
+        "timestamp": 1796324497662
+      }
+    ],
+    "15. Implement accessibility and responsive polish": [
+      {
+        "executionId": "fc244c1e-06b1-4f21-9037-32d67a93f42e",
+        "chatSessionId": "sess_2218c837-180d-43ec-855e-b11223b847cf",
+        "timestamp": 1796324497695
+      }
+    ],
+    "19.1 Project pitch, feature list with emoji, anger formula, Time Travel demo mode docs (Shift+T, summon demo ghosts), tech stack, how Kiro was used (spec-driven development, steering, agent hook, property-based tests with fast-check), setup instructions; keep existing license reference": [
+      {
+        "executionId": "fc244c1e-06b1-4f21-9037-32d67a93f42e",
+        "chatSessionId": "sess_2218c837-180d-43ec-855e-b11223b847cf",
+        "timestamp": 1796324498573
       }
     ]
   }
