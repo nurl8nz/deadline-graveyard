@@ -1,6 +1,7 @@
 import { useId, useState, type ReactNode } from 'react';
 import { useGhosts } from '../state';
 import { AddTaskForm } from './AddTaskForm';
+import { TimeTravelPanel } from './TimeTravelPanel';
 import { Header, type HeaderTab } from './Header';
 import { HauntedHouseView } from './views/HauntedHouseView';
 import { GraveyardView } from './views/GraveyardView';
@@ -79,6 +80,8 @@ export function AppShell({ initialView = 'house' }: AppShellProps) {
       >
         👻 Summon a Ghost
       </button>
+
+      <TimeTravelPanel />
 
       {addFormOpen && <AddTaskForm onClose={() => setAddFormOpen(false)} />}
 

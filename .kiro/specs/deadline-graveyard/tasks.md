@@ -136,8 +136,8 @@ Build the Deadline Graveyard app as a client-side React + Vite + TypeScript appl
     - Lay-to-rest removes ghost, adds tombstone with title/course/date, stats count increments; banish cancel keeps task, confirm deletes with no tombstone; reduced-motion skips fade-out
     - _Requirements: 6.1, 6.2, 6.6, 6.7, 6.8, 7.1_
 
-- [ ] 13. Implement Stats view
-  - [-] 13.1 Implement `StatsView` with `LaidToRestCount`, `StreakCard`, and `MostHauntedCourseCard`
+- [x] 13. Implement Stats view
+  - [x] 13.1 Implement `StatsView` with `LaidToRestCount`, `StreakCard`, and `MostHauntedCourseCard`
     - Count of laid-to-rest tasks; streak from completion timestamps; most haunted course from active ghosts + poltergeists; "no haunted course" message when none active
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5_
   - [ ]* 13.2 Write unit/component tests for Stats view
@@ -145,7 +145,7 @@ Build the Deadline Graveyard app as a client-side React + Vite + TypeScript appl
     - _Requirements: 7.1, 7.2, 7.3, 7.4_
 
 - [ ] 14. Implement Time Travel demo mode
-  - [ ] 14.1 Implement `TimeTravelPanel` with hidden-by-default toggle (small on-screen button + Shift+T keyboard shortcut) and a 0–7 day offset slider
+  - [-] 14.1 Implement `TimeTravelPanel` with hidden-by-default toggle (small on-screen button + Shift+T keyboard shortcut) and a 0–7 day offset slider
     - Slider changes call setOffset causing immediate recompute of anger, state, and poltergeist status via Virtual Clock; offset returns to 0 resets to real time; offset never persisted
     - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5, 12.6_
   - [ ]* 14.2 Write component tests for Time Travel

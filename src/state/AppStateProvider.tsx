@@ -13,6 +13,7 @@ import { useClock } from '../clock/ClockContext';
 import { useVirtualClock } from '../clock/useVirtualClock';
 import type { Clock, VirtualClock as VirtualClockInterface } from '../clock/types';
 import { validateTaskInput } from '../domain/task';
+import { buildDemoTasks } from '../domain/demo';
 import type {
   AppState,
   TaskInput,
@@ -41,6 +42,8 @@ export interface AppStateContextValue {
   now: number;
   /** Add a task; createdAt is clock.now(). Returns validation result. */
   addTask(input: TaskInput): ValidationResult;
+  /** Add 5 demo tasks (all anger states + a poltergeist), relative to now(). */
+  summonDemoGhosts(): void;
   /** Lay a task to rest at the clock's now(); appends a tombstone. */
   layToRest(id: string): void;
   /** Banish a task: removed, no tombstone (Requirement 6.7). */
@@ -123,6 +126,9 @@ export function AppStateProvider({ children, clock }: AppStateProviderProps) {
         }
         return result;
       },
+      summonDemoGhosts() {
+        dispatch({ type: 'ADD_DEMO_TASKS', tasks: buildDemoTasks(now) });
+      },
       layToRest(id) {
         // completedAt is the clock's now(), carried in the payload so
         // the reducer stays pure (Requirement 6.3).
@@ -182,10 +188,11 @@ export function useStats(): StatsView {
 
 /** Action dispatchers and raw dispatch for lower-level use. */
 export function useAppActions() {
-  const { addTask, layToRest, banish, dispatch } = useAppStateContext();
+  const { addTask, layToRest, banish, summonDemoGhosts, dispatch } =
+    useAppStateContext();
   return useMemo(
-    () => ({ addTask, layToRest, banish, dispatch }),
-    [addTask, layToRest, banish, dispatch],
+    () => ({ addTask, layToRest, banish, summonDemoGhosts, dispatch }),
+    [addTask, layToRest, banish, summonDemoGhosts, dispatch],
   );
 }
 

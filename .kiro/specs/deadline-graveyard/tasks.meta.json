@@ -375,6 +375,25 @@
         "executionId": "fc244c1e-06b1-4f21-9037-32d67a93f42e",
         "chatSessionId": "sess_2218c837-180d-43ec-855e-b11223b847cf",
         "timestamp": 1796324027783
+      },
+      {
+        "executionId": "fc244c1e-06b1-4f21-9037-32d67a93f42e",
+        "chatSessionId": "sess_2218c837-180d-43ec-855e-b11223b847cf",
+        "timestamp": 1796324067045
+      }
+    ],
+    "13. Implement Stats view": [
+      {
+        "executionId": "fc244c1e-06b1-4f21-9037-32d67a93f42e",
+        "chatSessionId": "sess_2218c837-180d-43ec-855e-b11223b847cf",
+        "timestamp": 1796324067084
+      }
+    ],
+    "14.1 Implement `TimeTravelPanel` with hidden-by-default toggle (small on-screen button + Shift+T keyboard shortcut) and a 0–7 day offset slider": [
+      {
+        "executionId": "fc244c1e-06b1-4f21-9037-32d67a93f42e",
+        "chatSessionId": "sess_2218c837-180d-43ec-855e-b11223b847cf",
+        "timestamp": 1796324067517
       }
     ]
   }
