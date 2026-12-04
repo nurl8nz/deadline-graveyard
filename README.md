@@ -1,5 +1,9 @@
 # 👻 Deadline Graveyard
 
+**Live demo:** [deadline-graveyard-three.vercel.app](https://deadline-graveyard-three.vercel.app)
+
+Demo video: (YouTube link coming soon)
+
 A spooky deadline tracker for students. Every task is a ghost that haunts your screen, and the closer its deadline gets, the angrier it becomes. Miss the deadline and it turns into a poltergeist. Finish the task and you lay the ghost to rest under a tombstone.
 
 It is a client-side app (React, Vite, TypeScript). Data lives in `localStorage`, with no backend.
@@ -104,13 +108,26 @@ npm run build      # production build
 Other scripts: `npm run preview` serves the production build, and `npm run typecheck` runs `tsc --noEmit`.
 
 ## How Kiro was used
+This project was built with [Kiro](https://kiro.dev). Everything Kiro-related lives in `.kiro/`. The full write-up is in [docs/KIRO_USAGE.md](docs/KIRO_USAGE.md).
 
-This project was built with [Kiro](https://kiro.dev).
+- **Spec**: `.kiro/specs/deadline-graveyard/` holds `requirements.md`, `design.md` and `tasks.md`. Implementation followed the task list. The spec was extended later with requirements 13 to 18 (calendar import, ghost alerts, spooky sounds, install and offline use, onboarding and undo, and property-test coverage), plus matching design sections and tasks.
+- **Steering files** (`.kiro/steering/`):
+  - `design-system.md` fixes the theme, color palette, fonts, ghost faces, motion rules (including reduced motion) and UI copy tone.
+  - `testing.md` sets test conventions: run Vitest in single-run mode, use fast-check with at least 100 runs per property, tag each property test, and use the injectable clock instead of `Date.now()`.
+- **Hooks** (`.kiro/hooks/`, all triggered when a file is saved):
+  - `run-domain-tests-on-save.json` ("Run domain tests on save"): when a file in `src/domain/` is saved, runs `npx vitest --run` and reports failing tests.
+  - `a11y-on-save.json` ("Accessibility check on component save"): when a `.tsx` file in `src/components/` is saved, asks the agent to check accessible labels, keyboard operation, contrast tokens and reduced-motion handling, and to fix problems in that file.
+  - `requirements-change-reminder.json` ("Requirements change reminder"): when `requirements.md` is saved, asks the agent to update `design.md` and `tasks.md` to match, including the task dependency graph.
+- **Custom agent** (`.kiro/agents/spooky-a11y-reviewer.json`): a read-only accessibility reviewer for `src/components`. Its checklist covers WCAG 2.1 AA and Requirement 9 (contrast, responsive layout, accessible names, reduced motion, keyboard operation) with the dark spooky theme in mind. A review of the components against that checklist found, among other things:
+  - low contrast on the "Lay to rest" button over the night scene and on form-field borders;
+  - onboarding and add-task dialogs clipped on short screens;
+  - an unlabeled date input;
+  - focus lost after laying a ghost to rest, banishing it, or enabling alerts;
+  - an Undo toast that keyboard users could not reach in time and that covered the "Summon a ghost" button on phones;
+  - scaled-up angry ghosts overlapping their neighbors.
 
-- **Spec-driven development**: the feature was specified in `.kiro/specs/deadline-graveyard/` as `requirements.md`, `design.md` and `tasks.md`. Implementation followed the task list.
-- **Steering file**: `.kiro/steering/design-system.md` is always included in context. It fixes the theme, color palette, fonts, ghost faces, motion rules (including reduced motion) and UI copy tone.
-- **Agent hook**: `.kiro/hooks/run-domain-tests-on-save.json` ("Run domain tests on save") runs `npx vitest --run` whenever a file in `src/domain/` is saved, and reports failing tests.
-- **Property-based tests**: fast-check tests cover the domain logic, such as anger monotonicity and bounds, anger state mapping, and the lay-to-rest and banish actions.
+  These were fixed, along with smaller items: the face stays readable on red ghosts, the ghost drawing is no longer announced twice, anger escalations are announced to screen readers, and dialogs trap focus and make the page behind them inert. Shift+T still opens Time Travel but is ignored while typing in a field.
+- **Property-based tests**: 18 `*.pbt.test.ts` files use fast-check. They cover the anger formula and state mapping, task validation, stats and most haunted course, serialization round-trips, `.ics` parsing and export, import preview, alert gating, settings, undo, lay to rest and banish, and the ghost visual style mapping.
 
 ## License
 
