@@ -118,15 +118,18 @@ This project was built with [Kiro](https://kiro.dev). Everything Kiro-related li
   - `run-domain-tests-on-save.json` ("Run domain tests on save"): when a file in `src/domain/` is saved, runs `npx vitest --run` and reports failing tests.
   - `a11y-on-save.json` ("Accessibility check on component save"): when a `.tsx` file in `src/components/` is saved, asks the agent to check accessible labels, keyboard operation, contrast tokens and reduced-motion handling, and to fix problems in that file.
   - `requirements-change-reminder.json` ("Requirements change reminder"): when `requirements.md` is saved, asks the agent to update `design.md` and `tasks.md` to match, including the task dependency graph.
-- **Custom agent** (`.kiro/agents/spooky-a11y-reviewer.json`): a read-only accessibility reviewer for `src/components`. Its checklist covers WCAG 2.1 AA and Requirement 9 (contrast, responsive layout, accessible names, reduced motion, keyboard operation) with the dark spooky theme in mind. A review of the components against that checklist found, among other things:
-  - low contrast on the "Lay to rest" button over the night scene and on form-field borders;
-  - onboarding and add-task dialogs clipped on short screens;
-  - an unlabeled date input;
-  - focus lost after laying a ghost to rest, banishing it, or enabling alerts;
-  - an Undo toast that keyboard users could not reach in time and that covered the "Summon a ghost" button on phones;
-  - scaled-up angry ghosts overlapping their neighbors.
+- **Custom agent** (`.kiro/agents/spooky-a11y-reviewer.json`): a read-only accessibility reviewer for `src/components`. Its checklist covers WCAG 2.1 AA and Requirement 9 (contrast, responsive layout, accessible names, reduced motion, keyboard operation) with the dark spooky theme in mind. The accessibility work happened in three stages:
+  1. **Earlier manual pass by the main Kiro agent**, following the same checklist (the custom agent was not used). It found:
+     - low contrast on the "Lay to rest" button over the night scene and on form-field borders;
+     - onboarding and add-task dialogs clipped on short screens;
+     - an unlabeled date input;
+     - focus lost after laying a ghost to rest, banishing it, or enabling alerts;
+     - an Undo toast that covered the "Summon a ghost" button on phones;
+     - scaled-up angry ghosts overlapping their neighbors.
 
-  These were fixed, along with smaller items: the face stays readable on red ghosts, the ghost drawing is no longer announced twice, anger escalations are announced to screen readers, and dialogs trap focus and make the page behind them inert. Shift+T still opens Time Travel but is ignored while typing in a field.
+     These were fixed, along with smaller items: the face stays readable on red ghosts, the ghost drawing is no longer announced twice, anger escalations are announced to screen readers, and dialogs trap focus and make the page behind them inert. Shift+T still opens Time Travel but is ignored while typing in a field.
+  2. **A second manual review by the main Kiro agent** found, and then fixed, three problems: the Import dialog's focus trap broke on its hidden file input, the Undo toast was hard to reach by keyboard (it now takes focus, returns it afterwards, and supports Ctrl/Cmd+Z), and ghost layout, spring and mount animations were not explicitly gated for reduced motion (the app already had `MotionConfig reducedMotion="user"`).
+  3. **A run of the `spooky-a11y-reviewer` agent itself**, after those fixes. It confirmed no blockers and reported two remaining major items, still open: no `color-scheme: dark` (native date and time pickers may render dark icons on the dark background) and no in-app control to pause decorative infinite animation (WCAG 2.2.2). Its minor items include long unbroken course names that can overflow, 20px import checkboxes, a late tab position for the "Summon a ghost" button, and no focus move to the first invalid field.
 - **Property-based tests**: 18 `*.pbt.test.ts` files use fast-check. They cover the anger formula and state mapping, task validation, stats and most haunted course, serialization round-trips, `.ics` parsing and export, import preview, alert gating, settings, undo, lay to rest and banish, and the ghost visual style mapping.
 
 ## License
