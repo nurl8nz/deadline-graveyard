@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useMotionReduced } from '../../../motion/calm';
 
 /** [x%, y%, r] — a few faint stars. */
 const STARS: ReadonlyArray<readonly [number, number, number]> = [
@@ -17,7 +18,7 @@ const FOG_LAYERS = [
  * aria-hidden, non-interactive, clipped (no horizontal scroll).
  */
 export function HauntedScene() {
-  const reduced = useReducedMotion();
+  const reduced = useMotionReduced();
 
   return (
     <div

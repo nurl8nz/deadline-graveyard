@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { useFocusTrap } from './useFocusTrap';
 import { useInertBackground } from './useInertBackground';
@@ -79,6 +79,29 @@ export function AddTaskForm({ onClose }: AddTaskFormProps) {
   const [deadlineTime, setDeadlineTime] = useState('');
   const dialogRef = useRef<HTMLElement>(null);
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
+  const titleRef = useRef<HTMLInputElement>(null);
+  const courseRef = useRef<HTMLInputElement>(null);
+  const dateRef = useRef<HTMLInputElement>(null);
+  const timeRef = useRef<HTMLInputElement>(null);
+  // Object identity changes on every failed submit so the effect re-runs.
+  const [focusRequest, setFocusRequest] = useState<{ field: FieldName } | null>(null);
+
+  // Move focus to the invalid field after the error message has rendered, so
+  // its aria-describedby target exists when the field is announced.
+  useEffect(() => {
+    if (!focusRequest) return;
+    const target =
+      focusRequest.field === 'title'
+        ? titleRef.current
+        : focusRequest.field === 'course'
+          ? courseRef.current
+          : deadlineDate !== '' && deadlineTime === ''
+            ? timeRef.current
+            : dateRef.current;
+    target?.focus();
+    // Only a new request should move focus, not later typing.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focusRequest]);
 
   // Order matters: inert must be released before the trap restores focus
   // to the opener. The trap focuses the first field (Ghost name) on open.
@@ -95,6 +118,7 @@ export function AddTaskForm({ onClose }: AddTaskFormProps) {
   const handleError = (error: ValidationError) => {
     const { field, message } = ERROR_MESSAGES[error.code];
     setErrors({ [field]: message });
+    setFocusRequest({ field });
   };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -106,6 +130,7 @@ export function AddTaskForm({ onClose }: AddTaskFormProps) {
       setErrors({
         deadline: 'Enter a valid date and time for the doom date.',
       });
+      setFocusRequest({ field: 'deadline' });
       return;
     }
 
@@ -168,6 +193,7 @@ export function AddTaskForm({ onClose }: AddTaskFormProps) {
             </label>
             <input
               id={`${formId}-title-input`}
+              ref={titleRef}
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
@@ -190,6 +216,7 @@ export function AddTaskForm({ onClose }: AddTaskFormProps) {
             </label>
             <input
               id={`${formId}-course-input`}
+              ref={courseRef}
               type="text"
               value={course}
               onChange={(e) => setCourse(e.target.value)}
@@ -211,6 +238,7 @@ export function AddTaskForm({ onClose }: AddTaskFormProps) {
             <div className="flex flex-col gap-2 sm:flex-row">
               <input
                 id={`${formId}-deadline-date`}
+                ref={dateRef}
                 type="date"
                 aria-label="Doom date"
                 value={deadlineDate}
@@ -221,6 +249,7 @@ export function AddTaskForm({ onClose }: AddTaskFormProps) {
               />
               <input
                 id={`${formId}-deadline-time`}
+                ref={timeRef}
                 type="time"
                 value={deadlineTime}
                 onChange={(e) => setDeadlineTime(e.target.value)}

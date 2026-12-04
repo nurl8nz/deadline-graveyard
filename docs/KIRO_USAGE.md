@@ -42,11 +42,16 @@ Implementation proceeded task by task. Each task was checked against its referen
    - **Import dialog focus trap (9.5).** The hidden file input was the first match for the trap's selector, so initial focus and Tab wrapping failed. `useFocusTrap` now skips `tabindex="-1"` and non-rendered elements and accepts an `initialFocus` ref. `ImportDialog` focuses the visible "Choose .ics file" button, and the file input has `tabIndex={-1}` and `aria-hidden`.
    - **Keyboard Undo (9.5).** The Undo toast moves focus to its Undo button when it appears and returns focus to the next ghost, or `<main>`, when it goes away. Ctrl/Cmd+Z undoes the pending action outside text fields. Hovering or focusing the toast pauses the 6 s timer. The automatic initial focus does not pause it, so the window in Requirement 17.11 still applies.
    - **Reduced motion (9.4).** `App.tsx` already wraps the app in `<MotionConfig reducedMotion="user">`. The ghost's layout, spring-scale and mount animations (`Ghost.tsx`) and the poltergeist return-to-rest animation (`PoltergeistShake.tsx`) are now also explicitly instant when `useReducedMotion()` is true.
-3. **Run of the `spooky-a11y-reviewer` agent.** The agent ran after those fixes and reported no blockers. It found two major items that remain open:
-   - No `color-scheme: dark` in `index.css` or `index.html`, so the native date and time picker icons may be dark on the dark background (to verify in Chrome and Safari).
-   - No in-app control to pause decorative infinite animation (WCAG 2.2.2). Motion is disabled only through the OS reduced-motion setting.
+3. **Run of the `spooky-a11y-reviewer` agent.** The agent ran after those fixes and reported no blockers. It found two major items, which were then fixed:
+   - **Native pickers on the dark theme (9.1).** `index.css` sets `:root { color-scheme: dark; }` and `index.html` has `<meta name="color-scheme" content="dark">`. Verify the date and time picker icons in Chrome and Safari.
+   - **"Calm the haunting" (WCAG 2.2.2).** `CalmToggle` in the header is a `role="switch"` button. `src/motion/calm.tsx` stores the choice in localStorage (`deadline-graveyard.calm.v1`, separate from the settings blob so its property test is unchanged), sets `data-calm="on"` on `<html>` for the CSS rules that stop the fog and stars, and switches `<MotionConfig>` to `reducedMotion="always"`. `useMotionReduced()` combines it with `prefers-reduced-motion` and is used by `Ghost`, `PoltergeistShake` and `HauntedScene`, so with calm on, ghosts stop floating, the flicker and shake stop, and poltergeists show the static OVERDUE border and badge.
 
-   Its minor items: low-contrast control borders (notably the icon-only time-travel toggle), long unbroken course names that can overflow, 20px import checkboxes, a redundant `role="status"` plus `aria-label` on the overdue badge and header count, a title clipped to two lines behind a `title` attribute, no required-field indicator, focus lost after the empty-state button closes the add-task form, the "Summon a ghost" button late in tab order, no focus move to the first invalid field, the Shift+T shortcut not being remappable, and an ungated 1 s stroke-color tween in `GhostSvg.tsx`.
+   Minor items from the agent that were fixed:
+   - Long course names wrap (`Ghost.tsx`, `StatsView.tsx`, `ImportDialog.tsx`).
+   - Import checkboxes are 24px in 44px-high rows.
+   - A failed add-task submit moves focus to the first invalid field, after the error message has rendered.
+
+   Minor items still open: low-contrast borders on some text buttons (the icon-only time-travel toggle in particular), a redundant `role="status"` plus `aria-label` on the overdue badge and header count, a title clipped to two lines behind a `title` attribute, no required-field indicator, focus lost after the empty-state button closes the add-task form, the "Summon a ghost" button late in tab order, the Shift+T shortcut not being remappable, and an ungated 1 s stroke-color tween in `GhostSvg.tsx`.
 
 ## Property-based testing with fast-check
 

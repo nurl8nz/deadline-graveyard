@@ -147,15 +147,15 @@ export function ImportDialog({ onClose }: ImportDialogProps) {
             {items.map((it, i) => {
               const id = `${titleId}-ev-${i}`;
               return (
-                <li key={i} className="flex items-start gap-2 rounded-md px-1 py-1">
+                <li key={i} className="flex min-h-11 items-start gap-3 rounded-md px-1">
                   <input
                     id={id}
                     type="checkbox"
                     checked={it.checked}
                     onChange={() => toggle(i)}
-                    className="mt-1 h-5 w-5 accent-dg-accent"
+                    className="mt-2.5 h-6 w-6 shrink-0 accent-dg-accent"
                   />
-                  <label htmlFor={id} className="flex-1 cursor-pointer text-sm">
+                  <label htmlFor={id} className="min-w-0 flex-1 cursor-pointer break-words py-2.5 text-sm">
                     <span className="font-medium">{it.event.title}</span>
                     <span className="block text-dg-muted">
                       {it.event.course} · {new Date(it.event.deadline).toLocaleString()}

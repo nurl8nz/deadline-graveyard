@@ -1,6 +1,7 @@
 import { useCallback, useRef, type KeyboardEvent } from 'react';
 import type { ViewId } from './AppShell';
 import { SettingsMenu } from './SettingsMenu';
+import { CalmToggle } from './CalmToggle';
 
 export interface HeaderTab {
   id: ViewId;
@@ -102,6 +103,8 @@ export function Header({ tabs, activeView, onViewChange, ghostCount, idPrefix, o
               Import from calendar (.ics)
             </button>
           )}
+
+          <CalmToggle />
 
           <SettingsMenu />
 

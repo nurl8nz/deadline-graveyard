@@ -1,4 +1,4 @@
-import { MotionConfig } from 'framer-motion';
+import { CalmProvider } from './motion/calm';
 import { AppStateProvider } from './state';
 import { AppShell } from './components';
 
@@ -8,12 +8,13 @@ import { AppShell } from './components';
  */
 export default function App() {
   return (
-    // reducedMotion="user": transform/layout animations that are not
-    // individually gated are disabled when the OS asks for reduced motion.
-    <MotionConfig reducedMotion="user">
+    // CalmProvider wraps <MotionConfig reducedMotion="user" | "always">: transform
+    // and layout animations that are not individually gated are disabled when
+    // the OS asks for reduced motion or "Calm the haunting" is on.
+    <CalmProvider>
       <AppStateProvider>
         <AppShell />
       </AppStateProvider>
-    </MotionConfig>
+    </CalmProvider>
   );
 }

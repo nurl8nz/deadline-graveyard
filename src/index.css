@@ -40,6 +40,11 @@
   --color-dg-fog: #b6c2e2;
 }
 
+/* Dark native widgets: date/time picker icons, scrollbars, range tracks. */
+:root {
+  color-scheme: dark;
+}
+
 body {
   font-family: var(--font-sans);
   background: var(--color-dg-bg);
@@ -71,6 +76,15 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* "Calm the haunting" (WCAG 2.2.2): same stop rules as reduced motion. */
+html[data-calm='on'] .dg-scene *,
+html[data-calm='on'] .dg-scene,
+html[data-calm='on'] .dg-fog,
+html[data-calm='on'] .dg-star {
+  animation: none !important;
+  transition: none !important;
 }
 
 @keyframes dg-twinkle {

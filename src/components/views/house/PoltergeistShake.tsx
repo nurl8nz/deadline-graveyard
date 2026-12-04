@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useMotionReduced } from '../../../motion/calm';
 import type { GhostView } from '../../../state';
 
 /**
@@ -51,7 +52,7 @@ const HOUSE_SHAKE_Y = [0, 2, -1, 2, -1, 1, 0];
 const AURA_FLICKER = [0.35, 0.75, 0.45, 0.85, 0.3];
 
 export function PoltergeistShake({ ghost, children }: PoltergeistShakeProps) {
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useMotionReduced();
 
   const poltergeist = ghost.poltergeist;
   const shake = poltergeist && !reducedMotion;
@@ -147,7 +148,7 @@ export function PoltergeistHouseShake({
   active,
   children,
 }: PoltergeistHouseShakeProps) {
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useMotionReduced();
   const shaking = active && !reducedMotion;
 
   return (

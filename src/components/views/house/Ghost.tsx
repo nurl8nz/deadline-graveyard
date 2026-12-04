@@ -2,7 +2,8 @@ import { useId, useMemo, useRef, useState } from 'react';
 import { GhostSvg } from './GhostSvg';
 import { BanishConfirmDialog } from './BanishConfirmDialog';
 import { rememberUndoReturnFocus } from '../../ToastHost';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useMotionReduced } from '../../../motion/calm';
 import { ghostStyleFor } from '../../../visual/ghostStyle';
 import type { AngerState } from '../../../domain/angerState';
 import { useAppActions, type GhostView } from '../../../state';
@@ -88,7 +89,7 @@ const GHOST_BASE_HEIGHT = 164;
 
 export function Ghost({ ghost }: GhostProps) {
   const gradientId = useId();
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useMotionReduced();
   const { layToRest, banish } = useAppActions();
   const [confirmingBanish, setConfirmingBanish] = useState(false);
   const banishTargetRef = useRef<HTMLElement | null>(null);
@@ -223,7 +224,7 @@ export function Ghost({ ghost }: GhostProps) {
         >
           {ghost.task.title}
         </h3>
-        <p className="text-xs text-dg-muted">{ghost.task.course}</p>
+        <p className="max-w-[12rem] break-words text-xs text-dg-muted">{ghost.task.course}</p>
         <p
           className={`text-xs font-medium ${
             isPoltergeist || ghost.remainingMs < 0 ? 'text-dg-danger-text' : 'text-dg-muted'

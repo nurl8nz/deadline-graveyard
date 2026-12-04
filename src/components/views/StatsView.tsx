@@ -81,7 +81,7 @@ export function MostHauntedCourseCard({ course }: { course: string | null }) {
           No haunted course
         </p>
       ) : (
-        <p className="text-xl font-semibold" data-testid="most-haunted-value">
+        <p className="break-words text-xl font-semibold" data-testid="most-haunted-value">
           {course}
         </p>
       )}
