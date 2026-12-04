@@ -84,7 +84,7 @@ export function PoltergeistShake({ ghost, children }: PoltergeistShakeProps) {
               ease: 'easeInOut',
               repeatDelay: 0.45,
             }
-          : { duration: 0.4, ease: 'easeOut' }
+          : { duration: reducedMotion ? 0 : 0.4, ease: 'easeOut' }
       }
     >
       {/* Red aura: flickering when motion is allowed, steady when

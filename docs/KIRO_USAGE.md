@@ -35,6 +35,14 @@ Implementation proceeded task by task. Each task was checked against its referen
 
 `.kiro/agents/spooky-a11y-reviewer.json` defines a custom, read-only accessibility reviewer. Its tools are limited to `fs_read`, `grep`, and `glob`, so it reports findings and never edits files. It reviews `src/components`, `src/index.css`, and `src/components/tokens.ts` against WCAG 2.1 AA and Requirement 9 (contrast, responsive layout below 768px, accessible names, reduced motion, keyboard operation), taking the dark spooky theme into account, for example dim text, anger-state colors, and text over glows or SVG scenes.
 
+### Fixes from an accessibility review against its checklist
+
+Kiro reviewed `src/components` against this agent's checklist (the Kiro assistant did the review directly; the `spooky-a11y-reviewer` agent was not invoked, and the findings are not its output). The review failed Requirements 9.4 and 9.5 on three points, which are now fixed:
+
+- **Reduced motion (9.4).** `App.tsx` already wraps the app in `<MotionConfig reducedMotion="user">`. The ghost's layout, spring-scale and mount animations (`Ghost.tsx`) and the poltergeist return-to-rest animation (`PoltergeistShake.tsx`) are now also explicitly instant when `useReducedMotion()` is true.
+- **Import dialog focus trap (9.5).** The hidden file input was the first match for the trap's selector, so initial focus and Tab wrapping failed. `useFocusTrap` now skips `tabindex="-1"` and non-rendered elements and accepts an `initialFocus` ref. `ImportDialog` focuses the visible "Choose .ics file" button, and the file input has `tabIndex={-1}` and `aria-hidden`.
+- **Keyboard Undo (9.5).** The Undo toast moves focus to its Undo button when it appears and returns focus to the next ghost, or `<main>`, when it goes away. Ctrl/Cmd+Z undoes the pending action outside text fields. Hovering or focusing the toast pauses the 6 s timer and leaving restarts it. The initial automatic focus does not pause the timer, so the 6 s window in Requirement 17.11 still applies to it.
+
 ## Property-based testing with fast-check
 
 Correctness properties are listed in the "Correctness Properties" section of `design.md` and implemented with [fast-check](https://fast-check.dev/) (a dev dependency) running under Vitest. Conventions come from `.kiro/steering/testing.md`:

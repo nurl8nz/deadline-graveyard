@@ -1,6 +1,7 @@
 import { useId, useMemo, useRef, useState } from 'react';
 import { GhostSvg } from './GhostSvg';
 import { BanishConfirmDialog } from './BanishConfirmDialog';
+import { rememberUndoReturnFocus } from '../../ToastHost';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ghostStyleFor } from '../../../visual/ghostStyle';
 import type { AngerState } from '../../../domain/angerState';
@@ -103,6 +104,12 @@ export function Ghost({ ghost }: GhostProps) {
     };
   }, [ghost.anger, ghost.state, ghost.task.id]);
 
+  // Spring/layout motion is instant under prefers-reduced-motion (Req 9.4);
+  // MotionConfig reducedMotion="user" also enforces this app-wide.
+  const spring = reducedMotion
+    ? { duration: 0 }
+    : ({ type: 'spring', stiffness: 90, damping: 16 } as const);
+
   const anger = Math.min(1, Math.max(0, ghost.anger));
   const isPoltergeist = ghost.poltergeist;
 
@@ -114,8 +121,8 @@ export function Ghost({ ghost }: GhostProps) {
 
   return (
     <motion.article
-      layout
-      initial={{ opacity: 0 }}
+      layout={!reducedMotion}
+      initial={reducedMotion ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       // Lay-to-rest fade-out (Requirement 6.2); under reduced motion the
       // ghost leaves directly with no transition (Requirement 6.5).
@@ -129,7 +136,7 @@ export function Ghost({ ghost }: GhostProps) {
               transition: { duration: 0.9, ease: 'easeOut' },
             }
       }
-      transition={{ type: 'spring', stiffness: 90, damping: 16 }}
+      transition={spring}
       // Fixed width = widest scaled ghost (132px * 1.6), so the grid cell
       // (GHOST_CELL_MIN in GhostList) can always hold it.
       className="group relative flex w-[13.25rem] max-w-full flex-col items-center gap-2"
@@ -156,9 +163,9 @@ export function Ghost({ ghost }: GhostProps) {
         data-testid="ghost-box"
       >
       <motion.div
-        initial={{ scale: style.scale * 0.7 }}
+        initial={reducedMotion ? false : { scale: style.scale * 0.7 }}
         animate={{ scale: style.scale }}
-        transition={{ type: 'spring', stiffness: 90, damping: 16 }}
+        transition={spring}
         whileHover={reducedMotion ? undefined : { scale: style.scale * 1.06, y: -6 }}
       >
       <motion.div
@@ -243,6 +250,8 @@ export function Ghost({ ghost }: GhostProps) {
           type="button"
           onClick={(e) => {
             const target = findFocusTarget(e.currentTarget);
+            // The Undo toast takes focus; it hands focus back to `target`.
+            rememberUndoReturnFocus(target ?? document.querySelector<HTMLElement>('main'));
             layToRest(ghost.task.id);
             focusTarget(target);
           }}
@@ -272,10 +281,16 @@ export function Ghost({ ghost }: GhostProps) {
           onCancel={() => setConfirmingBanish(false)}
           onConfirm={() => {
             setConfirmingBanish(false);
-            banish(ghost.task.id);
-            // After the dialog's own focus-return has run.
             const target = banishTargetRef.current;
-            setTimeout(() => focusTarget(target), 0);
+            rememberUndoReturnFocus(target ?? document.querySelector<HTMLElement>('main'));
+            banish(ghost.task.id);
+            // After the dialog's own focus-return has run, unless the Undo
+            // toast has taken focus (it returns focus to `target` itself).
+            setTimeout(() => {
+              if (!document.activeElement?.closest('[data-testid="undo-toast"]')) {
+                focusTarget(target);
+              }
+            }, 0);
           }}
         />
       )}

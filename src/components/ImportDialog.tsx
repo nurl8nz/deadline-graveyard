@@ -25,6 +25,7 @@ export function ImportDialog({ onClose }: ImportDialogProps) {
   const { dispatch } = useAppActions();
   const dialogRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  const chooseRef = useRef<HTMLButtonElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [items, setItems] = useState<PreviewItem[] | null>(null);
   const onCloseRef = useRef(onClose);
@@ -32,7 +33,7 @@ export function ImportDialog({ onClose }: ImportDialogProps) {
 
   // Inert first: released before the trap restores focus to the opener.
   useInertBackground(dialogRef);
-  useFocusTrap(dialogRef, true);
+  useFocusTrap(dialogRef, true, chooseRef);
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -108,6 +109,8 @@ export function ImportDialog({ onClose }: ImportDialogProps) {
           type="file"
           accept=".ics,text/calendar"
           className="hidden"
+          tabIndex={-1}
+          aria-hidden="true"
           data-testid="import-file-input"
           onChange={(e) => {
             const input = e.currentTarget;
@@ -118,6 +121,7 @@ export function ImportDialog({ onClose }: ImportDialogProps) {
         />
         <div className="mt-3">
           <button
+            ref={chooseRef}
             type="button"
             onClick={() => fileRef.current?.click()}
             className={`${btn} border border-dg-border text-dg-text hover:bg-dg-bg`}
