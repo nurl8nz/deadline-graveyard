@@ -2,7 +2,7 @@
 
 **Live demo:** [deadline-graveyard-three.vercel.app](https://deadline-graveyard-three.vercel.app)
 
-Demo video: (YouTube link coming soon)
+Demo video: https://youtu.be/XdODOcnjP6A
 
 A spooky deadline tracker for students. Every task is a ghost that haunts your screen, and the closer its deadline gets, the angrier it becomes. Miss the deadline and it turns into a poltergeist. Finish the task and you lay the ghost to rest under a tombstone.
 
